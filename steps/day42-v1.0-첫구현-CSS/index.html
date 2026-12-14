@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밤눈금 | 고르기 전에, 향의 세기부터</title>
+  <meta name="description" content="향이 얼마나 진하고 오래 남는지 고르기 전에 비교하는 밤눈금 필로우 미스트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home">밤눈금</a>
+    <span class="product">필로우 미스트</span>
+  </header>
+
+  <main id="home">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <h1 id="hero-title">고르기 전에,<br>향의 세기부터.</h1>
+      </div>
+      <div class="hero-body">
+        <p class="lead">향이 얼마나 진하고<br>오래 남는지 비교해요.</p>
+        <ol class="timeline">
+          <li>뿌린 직후</li>
+          <li>누웠을 때</li>
+          <li>두 시간 뒤</li>
+        </ol>
+        <div class="hero-action">
+          <a class="button" href="#compare">향 비교하기</a>
+          <p class="caption">사기 전에 비교만 해도 돼요</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 향 비교 -->
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <h2 id="compare-title">향의 눈금으로 비교해요</h2>
+      <ul class="scales">
+        <li><span class="when">뿌린 직후</span><span class="state">기록 전</span><span class="ruler" aria-hidden="true"></span></li>
+        <li><span class="when">누웠을 때</span><span class="state">기록 전</span><span class="ruler" aria-hidden="true"></span></li>
+        <li><span class="when">두 시간 뒤</span><span class="state">기록 전</span><span class="ruler" aria-hidden="true"></span></li>
+      </ul>
+      <p class="steps"><span>못 느낌</span><span>은은</span><span>뚜렷</span><span>강함</span></p>
+
+      <h3 class="sub">어떤 향부터 볼까요?</h3>
+      <ul class="cards">
+        <li><a id="card-pine" href="#sheet-pine">파인<br>라벤더</a></li>
+        <li><a id="card-wood" href="#sheet-wood">샌달우드<br>우디</a></li>
+        <li><a id="card-flower" href="#sheet-flower">카모마일<br>플로럴</a></li>
+      </ul>
+    </section>
+
+    <aside class="forest" aria-labelledby="night-title">
+      <h3 id="night-title">받은 날 밤, 10분</h3>
+      <p>조명 낮추기 · 한 번 뿌리기<br>누워 보고 더할지 정하기</p>
+    </aside>
+
+    <!-- 3. 일곱 밤 -->
+    <section id="seven" class="section" aria-labelledby="seven-title">
+      <h2 id="seven-title">일곱 밤, 내 방에서 맞춥니다</h2>
+      <p>시작 눈금과 그 위아래 눈금을 번갈아 써 봐요. 매일 밤 10초만 느낌을 남기면, 일곱째 밤에 내 눈금을 확인해요.</p>
+      <ol class="nights" aria-label="시작 눈금이 3일 때의 일곱 밤 예시">
+        <li><span>1밤</span><b>2</b></li>
+        <li><span>2밤</span><b>3</b></li>
+        <li><span>3밤</span><b>4</b></li>
+        <li><span>4밤</span><b>4</b></li>
+        <li><span>5밤</span><b>3</b></li>
+        <li><span>6밤</span><b>2</b></li>
+        <li class="last"><span>7밤</span><b>확인</b></li>
+      </ol>
+      <p class="caption">숫자는 시작 눈금이 3일 때의 예시예요.</p>
+      <p class="later">밤눈금 랩에서 시작 눈금 찾기는 추후에 열어요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>밤눈금은 수업 과제용 가칭입니다. 향 계열과 순서는 가안이고 판매 기능은 없습니다. 사진은 AI로 만든 이미지입니다.</p>
+    <a href="#home">처음으로</a>
+  </footer>
+
+  <!-- 향 카드를 누르면 아래에서 올라오는 시트 (CSS :target) -->
+  <div class="sheet" id="sheet-pine" role="dialog" aria-labelledby="pine-title">
+    <a class="scrim" href="#card-pine" aria-label="닫기"></a>
+    <div class="panel">
+      <h3 id="pine-title">파인 · 라벤더</h3>
+      <p class="caption">향 계열(가안) · 받은 날 밤 순서</p>
+      <ol><li>조명 낮추기</li><li>한 번 뿌리기</li><li>누워 보고 더할지 정하기</li></ol>
+      <a class="button ghost" href="#card-pine">닫고 계속 비교하기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-wood" role="dialog" aria-labelledby="wood-title">
+    <a class="scrim" href="#card-wood" aria-label="닫기"></a>
+    <div class="panel">
+      <h3 id="wood-title">샌달우드 · 우디</h3>
+      <p class="caption">향 계열(가안) · 받은 날 밤 순서</p>
+      <ol><li>조명 낮추기</li><li>한 번 뿌리기</li><li>누워 보고 더할지 정하기</li></ol>
+      <a class="button ghost" href="#card-wood">닫고 계속 비교하기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-flower" role="dialog" aria-labelledby="flower-title">
+    <a class="scrim" href="#card-flower" aria-label="닫기"></a>
+    <div class="panel">
+      <h3 id="flower-title">카모마일 · 플로럴</h3>
+      <p class="caption">향 계열(가안) · 받은 날 밤 순서</p>
+      <ol><li>조명 낮추기</li><li>한 번 뿌리기</li><li>누워 보고 더할지 정하기</li></ol>
+      <a class="button ghost" href="#card-flower">닫고 계속 비교하기</a>
+    </div>
+  </div>
+</body>
+</html>
