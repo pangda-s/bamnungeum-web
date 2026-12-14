@@ -1,0 +1,186 @@
+/* 1. 피그마 변수 (이름을 그대로 옮김) */
+:root {
+  --surface-page: #fbf6ea;
+  --surface-card: #fffdf6;
+  --surface-dark: #1d1915;
+  --surface-forest: #24433a;
+  --text-primary: #1d1915;
+  --text-muted: #6f6455;
+  --text-on-dark: #fdf8ee;
+  --text-on-forest-sub: #e6efe8;
+  --line-scale: #b9a57c;
+  --line-soft: #e2d7c1;
+  --accent-brown: #8a4d14;
+  --action-primary: #2b241d;
+  /* Day43 추가 ① 향 색은 화면 색과 따로 (임시 값, 확정 전) */
+  --scent-pine: #5f7f6a;
+  --scent-wood: #b07d55;
+  --scent-floral: #d9a441;
+  --serif: "Noto Serif KR", serif;
+  --sans: "Noto Sans KR", sans-serif;
+}
+
+/* 2. 기본 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: 400 14px/24px var(--sans);
+  word-break: keep-all;
+}
+ul, ol { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-brown); outline-offset: 3px; }
+h2 { font: 700 22px/32px var(--serif); }
+h3 { font: 700 20px/32px var(--sans); }
+.caption { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+/* 3. 상단 */
+.top {
+  position: absolute; z-index: 1; inset: 0 0 auto 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; color: var(--text-on-dark);
+}
+.brand { font: 700 22px/32px var(--serif); text-decoration: none; }
+.product { font-size: 12px; }
+
+/* 4. 첫 화면 */
+.banner {
+  height: min(68vh, 560px); min-height: 420px;
+  padding: 96px 24px 24px;
+  background:
+    linear-gradient(rgba(29, 25, 21, .55), rgba(29, 25, 21, 0) 55%),
+    url("images/hero.jpg") 40% bottom / cover;
+  color: var(--text-on-dark);
+}
+.banner h1 { font: 700 36px/48px var(--serif); }
+.hero-body { display: grid; gap: 24px; padding: 32px 24px 24px; }
+.lead { font: 700 20px/32px var(--sans); }
+
+.timeline { display: flex; justify-content: space-between; position: relative; }
+.timeline::before { content: ""; position: absolute; top: 7px; left: 8px; right: 8px; height: 2px; background: var(--line-scale); }
+.timeline li { position: relative; display: grid; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.timeline li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-brown); background: var(--surface-page); }
+.timeline li:nth-child(2) { justify-items: center; }
+.timeline li:last-child { justify-items: end; }
+
+.button {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 12px 24px; border-radius: 999px;
+  background: var(--action-primary); color: var(--text-on-dark);
+  font: 700 16px/24px var(--sans); text-decoration: none;
+}
+.button.ghost { background: transparent; color: var(--text-primary); border: 2px solid var(--action-primary); }
+.hero-action { display: grid; gap: 12px; text-align: center; }
+
+/* 5. 향 비교 */
+.section { padding: 48px 24px; max-width: 720px; margin: 0 auto; }
+.scales { display: grid; gap: 24px; margin-top: 24px; }
+.scales li { display: grid; grid-template-columns: 1fr auto; row-gap: 12px; }
+.when { font: 700 15px/24px var(--sans); }
+.state { font-size: 12px; color: var(--text-muted); }
+/* 눈금: 작은 칸(1/12)과 큰 칸(1/3)을 배경선으로 그림 */
+.ruler {
+  grid-column: 1 / -1; height: 28px; border-bottom: 2px solid var(--line-scale);
+  background:
+    linear-gradient(var(--accent-brown), var(--accent-brown)) right bottom / 2px 28px no-repeat,
+    repeating-linear-gradient(90deg, var(--accent-brown) 0 2px, transparent 2px calc((100% - 2px) / 3)) left bottom / 100% 28px no-repeat,
+    repeating-linear-gradient(90deg, var(--line-scale) 0 1px, transparent 1px calc((100% - 2px) / 12)) left bottom / 100% 12px no-repeat;
+}
+.steps { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: var(--text-muted); }
+
+.sub { margin-top: 48px; }
+/* Day43 수정 ① 카드 사이 간격 gap 12px → 24px, ② 카드 배치 grid-template-columns repeat(3, 1fr) → 1fr (세로로 쌓기) */
+.cards { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+.cards a {
+  display: flex; flex-direction: column; justify-content: space-between;
+  /* Day43 수정 ③ 카드 안쪽 여백 padding 20px 14px 14px → 24px */
+  min-height: 150px; padding: 24px; border-radius: 20px;
+  background: var(--surface-card); border: 2px solid var(--line-soft);
+  border-top: 8px solid var(--scent, var(--line-soft));  /* Day43 추가 ① 위 띠 색만 향마다 다르게 */
+  font: 700 15px/24px var(--sans); text-decoration: none;
+}
+.scent-pine { --scent: var(--scent-pine); }
+.scent-wood { --scent: var(--scent-wood); }
+.scent-floral { --scent: var(--scent-floral); }
+.cards a::after { content: "›"; align-self: flex-end; color: var(--accent-brown); font-size: 28px; line-height: 24px; }
+.cards a:hover { border-color: var(--line-scale); }
+
+.forest { background: var(--surface-forest); color: var(--text-on-dark); padding: 32px 24px; }
+.forest h3 { font-size: 16px; }
+.forest p { margin-top: 8px; color: var(--text-on-forest-sub); }
+.forest > * { max-width: 672px; margin-inline: auto; }
+
+/* 6. 일곱 밤 */
+#seven > p { margin-top: 16px; }
+.nights { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 24px; }
+.nights li {
+  display: grid; justify-items: center; gap: 8px; padding: 12px 0;
+  border-radius: 12px; background: var(--surface-card); border: 1px solid var(--line-soft);
+}
+.nights span { font-size: 12px; color: var(--text-muted); }
+.nights b { font: 700 18px/24px var(--serif); color: var(--accent-brown); }
+.nights .last { background: var(--action-primary); border-color: var(--action-primary); }
+.nights .last span, .nights .last b { color: var(--text-on-dark); }
+.nights .last b { font-size: 13px; }
+#seven > .caption { margin-top: 12px; }
+.later { padding-top: 16px; border-top: 1px solid var(--line-soft); color: var(--text-muted); }
+
+.foot { padding: 32px 24px 48px; max-width: 720px; margin: 0 auto; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--text-muted); }
+.foot a { display: inline-block; margin-top: 8px; padding: 8px 0; }
+
+
+/* Day43 추가 ②③⑤ 질문 · 시작 눈금 · 느낌 선택 (눌린 칸은 input:checked + span) */
+fieldset { margin: 20px 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 8px; font: 700 15px/24px var(--sans); }
+.pill, .step { position: relative; }
+input[type="radio"] { position: absolute; opacity: 0; }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice legend { width: 100%; }
+.pill span {
+  display: block; padding: 12px 20px; border-radius: 999px; cursor: pointer;
+  background: var(--surface-card); border: 2px solid var(--line-soft);
+  font: 700 14px/24px var(--sans);
+}
+.gauge { display: flex; gap: 6px; }
+.gauge legend { width: 100%; }
+.step { flex: 1; }
+.step span {
+  display: block; padding: 14px 0; border-radius: 12px; cursor: pointer; text-align: center;
+  background: var(--surface-card); border: 2px solid var(--line-soft);
+  color: var(--text-muted); font: 700 13px/20px var(--sans);
+}
+input:checked + span { background: var(--action-primary); border-color: var(--action-primary); color: var(--text-on-dark); }
+input:focus-visible + span { outline: 2px solid var(--accent-brown); outline-offset: 3px; }
+.feel { margin-top: 20px; }
+#start .caption { margin-top: 16px; }
+
+/* 7. 바텀시트: 주소가 #sheet-... 일 때만 보임 */
+.sheet { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; visibility: hidden; }
+.sheet:target { visibility: visible; }
+.scrim { position: absolute; inset: 0; background: rgba(29, 25, 21, .55); }
+.panel {
+  position: relative; width: 100%; max-width: 480px; padding: 32px 24px 24px;
+  border-radius: 28px 28px 0 0; background: var(--surface-page);
+  transform: translateY(100%); transition: transform .25s ease-out;
+}
+.sheet:target .panel { transform: translateY(0); }
+.panel h3 { font-family: var(--serif); }
+.panel ol { display: grid; gap: 10px; margin: 16px 0 20px; counter-reset: step; }
+.panel li { display: flex; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 16px; background: var(--surface-card); font-weight: 700; }
+.panel li::before { counter-increment: step; content: counter(step); font: 700 20px/24px var(--serif); color: var(--accent-brown); }
+
+/* 8. 넓은 화면 */
+@media (min-width: 900px) {
+  .top { padding: 24px 64px; }
+  .banner { height: 640px; padding: 160px 64px 64px; background-position: center 70%; }
+  .banner h1 { font-size: 56px; line-height: 72px; }
+  .hero-body { grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 64px; padding: 48px 64px; }
+  .section { padding: 80px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .panel { transition: none; }
+}
