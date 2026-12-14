@@ -1,0 +1,42 @@
+/* 페이지 기본 설정 */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #fbf6ea;
+  color: #1d1915;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+header, main, footer { max-width: 720px; margin: 0 auto; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+a { color: #8a4d14; }
+section { margin: 32px 0; }
+h1 { font-size: 28px; line-height: 1.4; }
+
+/* 향 카드 목록: 배치 방향과 카드 사이 간격 (Figma 아이템 간격 8) */
+.cards {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 카드 하나: 안쪽 여백 (Figma 안쪽 여백 16) */
+.card {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 1.5px solid #e2d7c1;
+  border-radius: 20px;
+  background: #fffdf6;
+  overflow-wrap: anywhere;
+}
+
+.card h3 { margin: 0; font-size: 15px; line-height: 24px; }
+.card p { margin: 8px 0 0; color: #6f6455; font-size: 12px; }
