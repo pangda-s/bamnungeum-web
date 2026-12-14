@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밤눈금 | 고르기 전에, 향의 세기부터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">밤눈금</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#before">사기 전에 알 수 있는 것</a>
+      <a href="#start">시작 눈금</a>
+      <a href="#nights">일곱 밤</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="intro-title">
+      <h1 id="intro-title">고르기 전에, 향의 세기부터.</h1>
+      <p>잠 못 드는 밤, 향이 약하거나 셌다면.</p>
+      <a class="btn" href="#start">내 시작 눈금 보기</a>
+    </section>
+
+    <section id="before" aria-labelledby="before-title">
+      <h2 id="before-title">사기 전에 알 수 있는 것</h2>
+      <ul class="cards">
+        <li class="card card--pine">
+          <h3>향 세 가지</h3>
+          <p>파인·라벤더, 샌달우드·우디, 카모마일·플로럴 (가안)</p>
+        </li>
+        <li class="card card--wood">
+          <h3>병 세 개</h3>
+          <p>눈금은 병의 향 농도입니다</p>
+        </li>
+        <li class="card card--floral">
+          <h3>일곱 밤</h3>
+          <p>매일 10초, 가격 미정</p>
+        </li>
+      </ul>
+      <p class="note">1눈금도 세게 느껴지면 본품을 권하지 않아요.</p>
+    </section>
+
+    <section id="start" aria-labelledby="start-title">
+      <h2 id="start-title">지난번 미스트, 어땠나요?</h2>
+
+      <fieldset class="choice">
+        <legend>지난번 느낌</legend>
+        <label class="choice__item"><input type="radio" name="last" value="weak"><span>약했어요</span></label>
+        <label class="choice__item"><input type="radio" name="last" value="strong"><span>셌어요</span></label>
+        <label class="choice__item"><input type="radio" name="last" value="unknown"><span>잘 모르겠어요</span></label>
+      </fieldset>
+
+      <fieldset class="gauge">
+        <legend>시작 눈금 (병의 향 농도 1~5)</legend>
+        <label class="gauge__step"><input type="radio" name="level" value="1"><span>1 연함</span></label>
+        <label class="gauge__step"><input type="radio" name="level" value="2"><span>2</span></label>
+        <label class="gauge__step"><input type="radio" name="level" value="3"><span>3</span></label>
+        <label class="gauge__step"><input type="radio" name="level" value="4" checked><span>4</span></label>
+        <label class="gauge__step"><input type="radio" name="level" value="5"><span>5 진함</span></label>
+      </fieldset>
+    </section>
+
+    <section id="nights" aria-labelledby="nights-title">
+      <h2 id="nights-title">일곱 밤, 매일 10초</h2>
+      <ol class="nights">
+        <li class="nights__item is-done">1밤</li>
+        <li class="nights__item is-done">2밤</li>
+        <li class="nights__item">3밤</li>
+        <li class="nights__item">4밤</li>
+        <li class="nights__item">5밤</li>
+        <li class="nights__item">6밤</li>
+        <li class="nights__item">7밤</li>
+      </ol>
+      <p class="note">뿌리고 누웠을 때, 약했는지 알맞았는지 셌는지 한 번만 눌러요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>밤눈금은 수업 과제용 가칭입니다. 향 계열과 눈금은 가안이고, 판매 기능은 없습니다.</p>
+    <a href="#home">처음으로</a>
+  </footer>
+</body>
+</html>
