@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밤눈금 | 고르기 전에, 향의 세기부터</title>
+  <meta name="description" content="잠 못 드는 밤, 일곱 밤 써 보며 내게 맞는 향의 세기를 찾는 밤눈금">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home"><img src="images/logo.png" width="135" height="36" alt="밤눈금"></a>
+    <nav class="menu" aria-label="바로 가기">
+      <a href="#start">시작 눈금</a>
+      <a href="#before">사기 전에</a>
+      <a href="#compare">향 고르기</a>
+      <a href="#seven">일곱 밤</a>
+    </nav>
+    <a class="record-link" href="#record">밤 기록</a>
+    <a class="back-link" href="#home">소개 보기</a>
+  </header>
+
+  <main id="home">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <!-- Day44: HTML은 하나, 화면 폭에 맞는 사진 한 장만 불러옴 -->
+        <picture>
+          <source media="(max-width: 600px)" srcset="images/hero-mobile.jpg 1x, images/hero-mobile@2x.jpg 2x" width="390" height="488">
+          <img src="images/hero.jpg" width="1228" height="646" alt="해 질 녘 숲속 침대 위에 놓인 밤눈금 미스트 병">
+        </picture>
+        <p class="eyebrow">필로우 미스트 · 향 농도 1~5</p>
+        <h1 id="hero-title">고르기 전에,<br>향의 세기부터.</h1>
+      </div>
+      <div class="hero-body">
+        <p class="lead">잠 못 드는 밤,<br>어떤 세기가 맞을지 모르겠다면.</p>
+        <ol class="timeline">
+          <li>질문 하나</li>
+          <li>일곱 밤</li>
+          <li>내 눈금</li>
+        </ol>
+        <div class="hero-action">
+          <a class="button" href="#start">내 시작 눈금 보기</a>
+          <p class="caption">질문 하나로 시작해요</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 맞추는 방법: 넓으면 세 장 나란히, 좁으면 넘겨 보는 캐러셀 -->
+    <section id="how" class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="eyebrow">맞추는 방법</p>
+        <h2 id="how-title">안경 맞추듯,<br>내 밤의 향을 맞춰요</h2>
+        <ol class="carousel" id="how-track" tabindex="0" aria-label="맞추는 방법 세 단계">
+          <li class="slide">
+            <svg class="slide-art" viewBox="0 0 400 300" role="img" aria-label="미스트 병에서 향이 퍼지고, 옆의 눈금자가 세 번째 칸을 가리키는 그림">
+              <defs>
+                <linearGradient id="a1-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222440"/><stop offset="1" stop-color="#17182e"/></linearGradient>
+                <radialGradient id="a1-glow" cx=".32" cy=".38" r=".55"><stop offset="0" stop-color="#e6b877" stop-opacity=".34"/><stop offset="1" stop-color="#e6b877" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#a1-bg)"/>
+              <rect width="400" height="300" fill="url(#a1-glow)"/>
+              <ellipse cx="128" cy="252" rx="78" ry="9" fill="#0f1022"/>
+              <rect x="82" y="138" width="92" height="112" rx="26" fill="#f1e2cf"/>
+              <path d="M82 196h92v28a26 26 0 0 1-26 26h-40a26 26 0 0 1-26-26z" fill="#e6b877"/>
+              <rect x="108" y="116" width="40" height="26" rx="4" fill="#c9b79a"/>
+              <rect x="102" y="92" width="52" height="28" rx="8" fill="#8a4d14"/>
+              <rect x="150" y="98" width="16" height="9" rx="3" fill="#8a4d14"/>
+              <g fill="none" stroke="#f1e2cf" stroke-linecap="round" stroke-width="4">
+                <path d="M180 96c10-8 10-22 0-30" opacity=".95"/>
+                <path d="M198 106c18-15 18-38 0-52" opacity=".6"/>
+                <path d="M217 117c27-22 27-55 0-75" opacity=".3"/>
+              </g>
+              <rect x="294" y="52" width="10" height="196" rx="5" fill="#3a3d66"/>
+              <rect x="294" y="150" width="10" height="98" rx="5" fill="#e6b877"/>
+              <g stroke="#b9a57c" stroke-width="3" stroke-linecap="round"><path d="M312 60h14M312 105h14M312 150h14M312 195h14M312 240h14"/></g>
+              <g fill="#c9c5d6" font-family="'Noto Sans KR',sans-serif" font-size="15" font-weight="700"><text x="336" y="65">5</text><text x="336" y="110">4</text><text x="336" y="155" fill="#f1e2cf">3</text><text x="336" y="200">2</text><text x="336" y="245">1</text></g>
+              <circle cx="299" cy="150" r="15" fill="#f1e2cf" stroke="#e6b877" stroke-width="5"/>
+              <path d="M262 142l14 8-14 8z" fill="#f1e2cf"/>
+            </svg>
+            <div class="slide-text">
+              <p class="slide-step">01 · 매장 (준비 중)</p>
+              <h3>재요</h3>
+              <p>향을 맡아 보며 내 반응을 재요. 못 오면 질문 하나로 시작해요.</p>
+            </div>
+          </li>
+          <li class="slide">
+            <svg class="slide-art" viewBox="0 0 400 300" role="img" aria-label="A, B, C라고 적힌 미스트 세 병이 담긴 키트 상자">
+              <defs>
+                <linearGradient id="a2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#ead6bb"/></linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#a2-bg)"/>
+              <ellipse cx="200" cy="264" rx="152" ry="11" fill="#17182e" opacity=".12"/>
+              <path d="M70 150L46 96h308l-24 54z" fill="#c9a77c"/>
+              <rect x="70" y="150" width="260" height="30" fill="#5e340c"/>
+              <g transform="translate(122 0)">
+                <rect x="-15" y="66" width="30" height="22" rx="6" fill="#17182e"/>
+                <rect x="-10" y="86" width="20" height="16" fill="#c9b79a"/>
+                <rect x="-31" y="100" width="62" height="112" rx="18" fill="#fffdf8" stroke="#b9a57c" stroke-width="2"/>
+                <path d="M-30 152h60v42a17 17 0 0 1-17 17h-26a17 17 0 0 1-17-17z" fill="#e6b877" opacity=".75"/>
+                <circle cx="0" cy="136" r="18" fill="#17182e"/>
+                <text x="0" y="143" text-anchor="middle" font-family="'Noto Serif KR',serif" font-size="20" font-weight="700" fill="#fdf8ee">A</text>
+              </g><g transform="translate(200 0)">
+                <rect x="-15" y="66" width="30" height="22" rx="6" fill="#17182e"/>
+                <rect x="-10" y="86" width="20" height="16" fill="#c9b79a"/>
+                <rect x="-31" y="100" width="62" height="112" rx="18" fill="#fffdf8" stroke="#b9a57c" stroke-width="2"/>
+                <path d="M-30 152h60v42a17 17 0 0 1-17 17h-26a17 17 0 0 1-17-17z" fill="#e6b877" opacity=".75"/>
+                <circle cx="0" cy="136" r="18" fill="#17182e"/>
+                <text x="0" y="143" text-anchor="middle" font-family="'Noto Serif KR',serif" font-size="20" font-weight="700" fill="#fdf8ee">B</text>
+              </g><g transform="translate(278 0)">
+                <rect x="-15" y="66" width="30" height="22" rx="6" fill="#17182e"/>
+                <rect x="-10" y="86" width="20" height="16" fill="#c9b79a"/>
+                <rect x="-31" y="100" width="62" height="112" rx="18" fill="#fffdf8" stroke="#b9a57c" stroke-width="2"/>
+                <path d="M-30 152h60v42a17 17 0 0 1-17 17h-26a17 17 0 0 1-17-17z" fill="#e6b877" opacity=".75"/>
+                <circle cx="0" cy="136" r="18" fill="#17182e"/>
+                <text x="0" y="143" text-anchor="middle" font-family="'Noto Serif KR',serif" font-size="20" font-weight="700" fill="#fdf8ee">C</text>
+              </g>
+              <path d="M70 172h260v78a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10z" fill="#8a4d14"/>
+              <path d="M70 172l-26 24 38 6 26-30zM330 172l26 24-38 6-26-30z" fill="#a9744c"/>
+              <rect x="148" y="204" width="104" height="30" rx="15" fill="#f1e2cf"/>
+              <text x="200" y="224" text-anchor="middle" font-family="'Noto Serif KR',serif" font-size="15" font-weight="700" fill="#17182e">밤눈금</text>
+            </svg>
+            <div class="slide-text">
+              <p class="slide-step">02 · 세 병 키트</p>
+              <h3>받아요</h3>
+              <p>내 시작 눈금과 위아래 눈금, 세 병을 집에서 받아요.</p>
+            </div>
+          </li>
+          <li class="slide">
+            <svg class="slide-art" viewBox="0 0 400 300" role="img" aria-label="안경을 맞추듯, 흐린 렌즈 옆의 또렷한 렌즈에 눈금 3이 보이고 아래에 일곱 밤이 표시된 그림">
+              <defs>
+                <linearGradient id="a3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33365c"/><stop offset="1" stop-color="#17182e"/></linearGradient>
+                <radialGradient id="a3-lens" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e2cf"/></radialGradient>
+                <filter id="a3-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+              </defs>
+              <rect width="400" height="300" fill="url(#a3-bg)"/>
+              <circle cx="126" cy="122" r="66" fill="#f1e2cf" opacity=".22"/>
+              <g filter="url(#a3-blur)" fill="#f1e2cf" opacity=".7" font-family="'Noto Serif KR',serif" font-weight="700" text-anchor="middle">
+                <text x="106" y="136" font-size="40">2</text><text x="138" y="148" font-size="46">4</text>
+              </g>
+              <circle cx="274" cy="122" r="66" fill="url(#a3-lens)"/>
+              <g stroke="#b9a57c" stroke-width="3" stroke-linecap="round"><path d="M234 156v10M254 156v16M274 150v24M294 156v16M314 156v10"/></g>
+              <text x="274" y="134" text-anchor="middle" font-family="'Noto Serif KR',serif" font-size="62" font-weight="700" fill="#17182e">3</text>
+              <g fill="none" stroke="#e6b877" stroke-width="8" stroke-linecap="round">
+                <circle cx="126" cy="122" r="70"/><circle cx="274" cy="122" r="70"/>
+                <path d="M196 112q4-12 8 0"/><path d="M56 112L30 92M344 112l26-20"/>
+              </g>
+              <path d="M95 252h210" stroke="#b9a57c" stroke-width="2" opacity=".45"/>
+              <circle cx="110" cy="252" r="7" fill="#f1e2cf" opacity="0.3"/><circle cx="140" cy="252" r="7" fill="#f1e2cf" opacity="0.4"/><circle cx="170" cy="252" r="7" fill="#f1e2cf" opacity="0.5"/><circle cx="200" cy="252" r="7" fill="#f1e2cf" opacity="0.6"/><circle cx="230" cy="252" r="7" fill="#f1e2cf" opacity="0.7"/><circle cx="260" cy="252" r="7" fill="#f1e2cf" opacity="0.8"/><circle cx="290" cy="252" r="10" fill="#e6b877" opacity="1"/>
+            </svg>
+            <div class="slide-text">
+              <p class="slide-step">03 · 일곱 밤</p>
+              <h3>맞춰요</h3>
+              <p>하룻밤에 10초씩 남기면 내게 맞는 세기를 알 수 있어요.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="carousel-nav" id="how-nav">
+          <button type="button" class="arrow" id="how-prev" aria-label="이전 단계">←</button>
+          <div class="dots" id="how-dots"></div>
+          <button type="button" class="arrow" id="how-next" aria-label="다음 단계">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 왜 세기부터 -->
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="wrap">
+        <p class="eyebrow">왜 세기부터</p>
+        <h2 id="why-title">같은 향인데<br>누구에겐 약하고,<br>누구에겐 세요.</h2>
+        <p class="intro">필로우 미스트 후기를 읽어 보니, 가장 자주 나온 이야기가 향의 세기와 지속이었어요.</p>
+        <dl class="stats">
+          <div><dt>두 브랜드에서 읽은 후기</dt><dd>28<small>건</small></dd></div>
+          <div><dt>세기·지속 이야기, 가장 많은 주제</dt><dd>8<small>건</small></dd></div>
+          <div><dt>향이 한 가지인 제품의 낮은 평점에서<br>“약하거나 짧다” 대 “강하다”</dt><dd>5<small>건</small> : 2<small>건</small></dd></div>
+        </dl>
+        <p class="caption source">다른 브랜드의 공개 후기 일부를 읽고 정리했어요.</p>
+
+        <ul class="who">
+          <li><h3>이런 분께</h3><p>잠들기 어려워 향의 도움을 받고 싶지만, 어떤 세기가 내게 맞는지 모르는 분</p></li>
+          <li><h3>지금의 불편</h3><p>약하면 아쉽고 세면 거슬리는데, 맞는 세기를 몰라 감으로 골라야 해요.</p></li>
+          <li><h3>밤눈금이 드리는 것</h3><p>같은 향을 다섯 세기로 나눠요. 내 방에서 맞춰 본 눈금을 알고 살 수 있어요.</p></li>
+        </ul>
+        <p class="point">눈금은 뿌리는 횟수가 아니라 <b>병에 담긴 향의 농도</b>예요.</p>
+      </div>
+    </section>
+
+    <!-- 3. 질문 → 시작 눈금 -->
+    <section id="start" class="section" aria-labelledby="start-title">
+      <div class="wrap split">
+        <figure class="shot">
+          <img src="images/bottle.jpg" width="800" height="1000" loading="lazy" alt="구겨진 리넨 위에 놓인 젖빛 미스트 병과 말린 라벤더">
+        </figure>
+        <div class="start-body">
+          <p class="eyebrow">01 · 시작 눈금</p>
+          <h2 id="start-title">지난번 미스트,<br>어땠나요?</h2>
+          <fieldset class="choice">
+            <legend>처음이어도 괜찮아요</legend>
+            <label class="pill"><input type="radio" name="last" value="weak"><span>약했어요</span></label>
+            <label class="pill"><input type="radio" name="last" value="strong"><span>셌어요</span></label>
+            <label class="pill"><input type="radio" name="last" value="unknown"><span>써 본 적 없어요</span></label>
+          </fieldset>
+          <fieldset class="gauge">
+            <legend>시작 눈금 <small>직접 눌러 바꿀 수 있어요</small></legend>
+            <label class="step"><input type="radio" name="level" value="1"><span>1</span></label>
+            <label class="step"><input type="radio" name="level" value="2"><span>2</span></label>
+            <label class="step"><input type="radio" name="level" value="3"><span>3</span></label>
+            <label class="step"><input type="radio" name="level" value="4"><span>4</span></label>
+            <label class="step"><input type="radio" name="level" value="5"><span>5</span></label>
+            <p class="gauge-ends" aria-hidden="true"><span>연함</span><span>진함</span></p>
+          </fieldset>
+
+          <div class="answer" aria-live="polite">
+            <p id="start-empty" class="answer-empty">하나를 누르면 시작 눈금과 받게 될 세 병을 알려 드려요.</p>
+            <div id="start-filled" hidden>
+              <p class="answer-level">시작 눈금 <b id="start-level"></b></p>
+              <p id="start-why"></p>
+              <p id="start-feel" class="answer-feel"></p>
+              <p class="answer-kit">받게 될 키트는 <b id="start-kit"></b>눈금 세 병이에요. 병에는 숫자 대신 A·B·C만 적혀 있어요.</p>
+              <a class="button dark" href="#record">일곱 밤 시작하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 사기 전에 알 수 있는 것 -->
+    <section id="before" class="section" aria-labelledby="before-title">
+      <div class="wrap split before">
+        <div>
+          <p class="eyebrow">사기 전에</p>
+          <h2 id="before-title">돈을 내기 전에<br>알 수 있는 것</h2>
+          <dl class="facts">
+            <div><dt>받는 것</dt><dd>세기가 다른 세 병이 든 키트</dd></div>
+            <div><dt>걸리는 시간</dt><dd>일곱 밤, 하루 10초</dd></div>
+            <div><dt>가격</dt><dd>아직 정하기 전이에요</dd></div>
+            <div><dt>안 맞으면</dt><dd>가장 연한 1눈금도 세면 본품을 권하지 않아요</dd></div>
+          </dl>
+        </div>
+        <div class="level-box">
+          <h3>눈금 1~5는 이런 세기예요</h3>
+          <ol class="levels">
+            <li data-level="1"><b>1</b><span><strong>아주 은은</strong>베개에 얼굴을 가까이 대야 느껴져요</span></li>
+            <li data-level="2"><b>2</b><span><strong>은은</strong>누우면 살짝 스쳐요</span></li>
+            <li data-level="3"><b>3</b><span><strong>중간</strong>누우면 바로 알아차려요</span></li>
+            <li data-level="4"><b>4</b><span><strong>뚜렷</strong>돌아누워도 계속 느껴져요</span></li>
+            <li data-level="5"><b>5</b><span><strong>진함</strong>방에 들어서면 느껴져요</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 향 고르기 -->
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <p class="eyebrow">02 · 향 고르기</p>
+        <h2 id="compare-title">향은 하나만,<br>세기는 세 가지로</h2>
+        <p class="intro">향 하나를 고르면, 일곱 밤 동안 같은 향의 세기만 바꿔 가며 써 봐요.</p>
+        <ul class="cards">
+          <li class="card scent-pine" data-scent="pine"><a id="card-pine" href="#sheet-pine">
+            <img src="images/scent-pine.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">파인 라벤더</span><span class="desc">솔잎의 맑음에 라벤더를 더한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+          <li class="card scent-wood" data-scent="wood"><a id="card-wood" href="#sheet-wood">
+            <img src="images/scent-wood.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">샌달우드 우디</span><span class="desc">나무의 따뜻하고 묵직한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+          <li class="card scent-floral" data-scent="flower"><a id="card-flower" href="#sheet-flower">
+            <img src="images/scent-flower.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">카모마일 플로럴</span><span class="desc">말린 꽃의 부드럽고 달큰한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="forest" aria-labelledby="same-title">
+      <div class="wrap">
+        <h3 id="same-title">일곱 밤 동안 똑같이 두는 것</h3>
+        <ol>
+          <li>뿌리는 건 한 번</li>
+          <li>베개를 벤 자리 옆에</li>
+          <li>누웠을 때 느낌 남기기</li>
+        </ol>
+        <p>다른 건 그대로 두어야 세기의 차이만 남아요.</p>
+      </div>
+    </aside>
+
+    <!-- 6. 일곱 밤 소개 -->
+    <section id="seven" class="section" aria-labelledby="seven-title">
+      <div class="wrap narrow">
+        <p class="eyebrow">03 · 일곱 밤</p>
+        <h2 id="seven-title">일곱 밤,<br>내 방에서 맞춥니다</h2>
+        <p class="intro">그날 쓸 병만 알려 드려요. 숫자를 모르고 써야 느낌대로 답할 수 있어요. 숫자는 마지막에 열려요.</p>
+        <ol class="nights" aria-label="일곱 밤 동안 쓰는 병 순서">
+          <li><span class="chip"><span class="n">1밤</span><i class="moon m1" aria-hidden="true"></i><b>B병</b></span></li>
+          <li><span class="chip"><span class="n">2밤</span><i class="moon m2" aria-hidden="true"></i><b>A병</b></span></li>
+          <li><span class="chip"><span class="n">3밤</span><i class="moon m3" aria-hidden="true"></i><b>C병</b></span></li>
+          <li><span class="chip"><span class="n">4밤</span><i class="moon m4" aria-hidden="true"></i><b>C병</b></span></li>
+          <li><span class="chip"><span class="n">5밤</span><i class="moon m5" aria-hidden="true"></i><b>A병</b></span></li>
+          <li><span class="chip"><span class="n">6밤</span><i class="moon m6" aria-hidden="true"></i><b>B병</b></span></li>
+          <li><span class="chip"><span class="n">7밤</span><i class="moon m7" aria-hidden="true"></i><b>확인</b></span></li>
+        </ol>
+        <a class="button open-record" href="#record">밤 기록 열기</a>
+        <p class="caption" id="record-status"></p>
+      </div>
+    </section>
+
+    <!-- 7. 랩 -->
+    <section id="lab" class="section" aria-labelledby="lab-title">
+      <div class="wrap">
+        <p class="eyebrow">밤눈금 랩 · 준비 중</p>
+        <h2 id="lab-title">직접 맡아 보고<br>시작할 수도 있어요</h2>
+        <ol class="lab-steps">
+          <li>숫자를 가린 1·3·5 눈금을 맡아요</li>
+          <li>약함, 알맞음, 강함을 골라요</li>
+          <li>알맞았던 눈금에서 일곱 밤을 시작해요</li>
+        </ol>
+        <p class="caption">원하는 분께는 맡는 동안의 뇌파 기록도 참고로 보여 드려요. 눈금은 내가 답한 느낌으로 정해요.</p>
+      </div>
+    </section>
+
+    <!-- 휴대폰: 첫 화면을 지나면 아래에 고정되는 시작 버튼 -->
+    <div class="bottombar" id="bottombar"><a class="button" href="#start">내 시작 눈금 보기</a></div>
+  </main>
+
+  <!-- 밤 기록 화면: 주소 끝이 #record 일 때 보임 -->
+  <main id="record" class="record" aria-labelledby="record-title" hidden>
+    <div class="wrap narrow">
+      <p class="eyebrow">밤 기록</p>
+      <h1 id="record-title">오늘 밤은<br>어땠나요?</h1>
+      <p class="record-sub" id="record-sub"></p>
+
+      <div id="need-start" class="need">
+        <p>시작 눈금을 먼저 정하면, 오늘 쓸 병을 알려 드려요.</p>
+        <a class="button" href="#start">시작 눈금 정하기</a>
+      </div>
+
+      <div id="result" class="result" tabindex="-1" hidden>
+        <p class="eyebrow">내 눈금</p>
+        <h2 id="result-level"></h2>
+        <p id="result-scent" class="result-scent"></p>
+        <p id="result-why"></p>
+        <ul id="reveal" class="reveal"></ul>
+        <p class="result-next" id="result-next"></p>
+      </div>
+
+      <ol class="nights" id="nights" aria-label="일곱 밤">
+        <li><button type="button" class="chip" data-night="0"><span class="n">1밤</span><i class="moon m1" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="1"><span class="n">2밤</span><i class="moon m2" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="2"><span class="n">3밤</span><i class="moon m3" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="3"><span class="n">4밤</span><i class="moon m4" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="4"><span class="n">5밤</span><i class="moon m5" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="5"><span class="n">6밤</span><i class="moon m6" aria-hidden="true"></i><b></b><small></small></button></li>
+        <li><button type="button" class="chip" data-night="6"><span class="n">7밤</span><i class="moon m7" aria-hidden="true"></i><b></b><small></small></button></li>
+      </ol>
+      <p class="saved" id="saved" role="status"></p>
+
+      <form id="tonight" class="tonight" novalidate hidden>
+        <h2 class="tonight-title" id="tonight-title"></h2>
+        <p class="tonight-sub" id="tonight-sub"></p>
+
+        <fieldset class="moments">
+          <legend>향이 어떻게 느껴졌나요? <small>선택</small></legend>
+          <div class="moment" role="radiogroup" aria-labelledby="when-now">
+            <span class="when" id="when-now">뿌린 직후</span>
+            <div class="scale"><label><input type="radio" name="now" value="0"><span>못 느낌</span></label><label><input type="radio" name="now" value="1"><span>은은</span></label><label><input type="radio" name="now" value="2"><span>뚜렷</span></label><label><input type="radio" name="now" value="3"><span>강함</span></label></div>
+          </div>
+          <div class="moment" role="radiogroup" aria-labelledby="when-lie">
+            <span class="when" id="when-lie">누웠을 때</span>
+            <div class="scale"><label><input type="radio" name="lie" value="0"><span>못 느낌</span></label><label><input type="radio" name="lie" value="1"><span>은은</span></label><label><input type="radio" name="lie" value="2"><span>뚜렷</span></label><label><input type="radio" name="lie" value="3"><span>강함</span></label></div>
+          </div>
+          <div class="moment" role="radiogroup" aria-labelledby="when-later">
+            <span class="when" id="when-later">두 시간 뒤</span>
+            <div class="scale"><label><input type="radio" name="later" value="0"><span>못 느낌</span></label><label><input type="radio" name="later" value="1"><span>은은</span></label><label><input type="radio" name="later" value="2"><span>뚜렷</span></label><label><input type="radio" name="later" value="3"><span>강함</span></label></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice feel">
+          <legend>오늘의 세기는 어땠나요?</legend>
+          <label class="pill"><input type="radio" name="feel" value="weak"><span>약했어요</span></label>
+          <label class="pill"><input type="radio" name="feel" value="fit"><span>알맞았어요</span></label>
+          <label class="pill"><input type="radio" name="feel" value="strong"><span>셌어요</span></label>
+        </fieldset>
+
+        <label class="memo">한 줄 메모 <small>선택</small>
+          <input type="text" name="memo" maxlength="60" autocomplete="off" placeholder="예: 창문을 열고 잤어요">
+        </label>
+
+        <button type="submit" class="button">이 밤 저장하기</button>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+      </form>
+
+      <section class="log" aria-labelledby="log-title">
+        <h2 id="log-title">기록장</h2>
+        <p id="log-empty" class="log-empty">아직 남긴 밤이 없어요.</p>
+        <ol id="log"></ol>
+      </section>
+
+      <button type="button" class="reset" id="reset" hidden>처음부터 다시</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <img src="images/logo.png" width="135" height="36" alt="밤눈금">
+      <p>밤눈금은 수업 과제용 가칭입니다. 향 계열과 눈금 설명, 눈금을 정하는 규칙은 가안이고 판매 기능은 없습니다. 남긴 답은 이 브라우저에만 저장됩니다. 사진은 AI로 만든 이미지입니다.</p>
+      <a href="#home">처음으로</a>
+    </div>
+  </footer>
+
+  <!-- 향 카드를 누르면 아래에서 올라오는 시트 (CSS :target) -->
+  <div class="sheet" id="sheet-pine" role="dialog" aria-labelledby="pine-title">
+    <a class="scrim" href="#card-pine" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-pine.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="pine-title">파인 라벤더</h3>
+      <p>솔잎의 맑음에 라벤더를 더한 향이에요. 시원한 첫 느낌 뒤에 꽃향이 남아요.</p>
+      <a class="button dark" href="#card-pine" data-pick="pine">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-pine">닫기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-wood" role="dialog" aria-labelledby="wood-title">
+    <a class="scrim" href="#card-wood" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-wood.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="wood-title">샌달우드 우디</h3>
+      <p>나무의 따뜻하고 묵직한 향이에요. 달지 않고 낮게 깔려요.</p>
+      <a class="button dark" href="#card-wood" data-pick="wood">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-wood">닫기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-flower" role="dialog" aria-labelledby="flower-title">
+    <a class="scrim" href="#card-flower" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-flower.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="flower-title">카모마일 플로럴</h3>
+      <p>말린 꽃의 부드럽고 달큰한 향이에요. 포근한 차 같은 느낌이에요.</p>
+      <a class="button dark" href="#card-flower" data-pick="flower">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-flower">닫기</a>
+    </div>
+  </div>
+</body>
+</html>
