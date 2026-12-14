@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밤눈금 | 고르기 전에, 향의 세기부터</title>
+  <meta name="description" content="필로우 미스트 향이 약하거나 셌다면, 일곱 밤 써 보며 내게 맞는 향의 세기를 찾는 밤눈금">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home"><img src="images/logo.png" width="135" height="36" alt="밤눈금"></a>
+    <nav class="menu" aria-label="바로 가기">
+      <a href="#start">시작 눈금</a>
+      <a href="#before">사기 전에</a>
+      <a href="#compare">향 고르기</a>
+      <a href="#seven">일곱 밤</a>
+    </nav>
+    <span class="product">필로우 미스트</span>
+  </header>
+
+  <main id="home">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <!-- Day44: HTML은 하나, 화면 폭에 맞는 사진 한 장만 불러옴 -->
+        <picture>
+          <source media="(max-width: 600px)" srcset="images/hero-mobile.jpg 1x, images/hero-mobile@2x.jpg 2x" width="390" height="488">
+          <img src="images/hero.jpg" width="1228" height="646" alt="해 질 녘 숲속 침대 위에 놓인 밤눈금 미스트 병">
+        </picture>
+        <p class="eyebrow">필로우 미스트 · 향 농도 1~5</p>
+        <h1 id="hero-title">고르기 전에,<br>향의 세기부터.</h1>
+      </div>
+      <div class="hero-body">
+        <p class="lead">잠 못 드는 밤,<br>향이 약하거나 셌다면.</p>
+        <ol class="timeline">
+          <li>질문 하나</li>
+          <li>일곱 밤</li>
+          <li>내 눈금</li>
+        </ol>
+        <div class="hero-action">
+          <a class="button" href="#start">내 시작 눈금 보기</a>
+          <p class="caption">질문 하나로 시작해요</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 왜 세기부터 -->
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="wrap">
+        <p class="eyebrow">왜 세기부터</p>
+        <h2 id="why-title">같은 향인데<br>누구에겐 약하고,<br>누구에겐 세요.</h2>
+        <p class="intro">필로우 미스트 후기를 읽어 보니, 가장 자주 나온 이야기가 향의 세기와 지속이었어요.</p>
+        <dl class="stats">
+          <div><dt>두 브랜드에서 읽은 후기</dt><dd>28<small>건</small></dd></div>
+          <div><dt>세기·지속 이야기, 가장 많은 주제</dt><dd>8<small>건</small></dd></div>
+          <div><dt>향이 한 가지인 제품의 낮은 평점에서<br>“약하거나 짧다” 대 “강하다”</dt><dd>5<small>건</small> : 2<small>건</small></dd></div>
+        </dl>
+        <p class="caption source">다른 브랜드의 공개 후기 일부를 읽고 정리했어요.</p>
+
+        <ul class="who">
+          <li><h3>이런 분께</h3><p>잠들기 어려워 필로우 미스트를 써 봤는데, 향이 안 느껴지거나 너무 강했던 분</p></li>
+          <li><h3>지금의 불편</h3><p>다음 병도 감으로 골라야 해요. 덜 뿌릴지, 다른 걸 살지 알기 어려워요.</p></li>
+          <li><h3>밤눈금이 드리는 것</h3><p>같은 향을 다섯 세기로 나눠요. 내 방에서 맞춰 본 눈금을 알고 살 수 있어요.</p></li>
+        </ul>
+        <p class="point">눈금은 뿌리는 횟수가 아니라 <b>병에 담긴 향의 농도</b>예요.</p>
+      </div>
+    </section>
+
+    <!-- 3. 질문 → 시작 눈금 -->
+    <section id="start" class="section" aria-labelledby="start-title">
+      <div class="wrap split">
+        <figure class="shot">
+          <img src="images/bottle.jpg" width="800" height="1000" loading="lazy" alt="구겨진 리넨 위에 놓인 젖빛 미스트 병과 말린 라벤더">
+        </figure>
+        <div class="start-body">
+          <p class="eyebrow">01 · 시작 눈금</p>
+          <h2 id="start-title">지난번 미스트,<br>어땠나요?</h2>
+          <fieldset class="choice">
+            <legend>어느 브랜드였어도 괜찮아요</legend>
+            <label class="pill"><input type="radio" name="last" value="weak"><span>약했어요</span></label>
+            <label class="pill"><input type="radio" name="last" value="strong"><span>셌어요</span></label>
+            <label class="pill"><input type="radio" name="last" value="unknown"><span>잘 모르겠어요</span></label>
+          </fieldset>
+          <fieldset class="gauge">
+            <legend>시작 눈금 <small>직접 눌러 바꿀 수 있어요</small></legend>
+            <label class="step"><input type="radio" name="level" value="1"><span>1</span></label>
+            <label class="step"><input type="radio" name="level" value="2"><span>2</span></label>
+            <label class="step"><input type="radio" name="level" value="3"><span>3</span></label>
+            <label class="step"><input type="radio" name="level" value="4"><span>4</span></label>
+            <label class="step"><input type="radio" name="level" value="5"><span>5</span></label>
+            <p class="gauge-ends" aria-hidden="true"><span>연함</span><span>진함</span></p>
+          </fieldset>
+
+          <div class="answer" aria-live="polite">
+            <p id="start-empty" class="answer-empty">하나를 누르면 시작 눈금과 받게 될 세 병을 알려 드려요.</p>
+            <div id="start-filled" hidden>
+              <p class="answer-level">시작 눈금 <b id="start-level"></b></p>
+              <p id="start-why"></p>
+              <p id="start-feel" class="answer-feel"></p>
+              <p class="answer-kit">받게 될 키트는 <b id="start-kit"></b>눈금 세 병이에요. 병에는 숫자 대신 A·B·C만 적혀 있어요.</p>
+              <a class="button dark" href="#seven">일곱 밤 시작하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 사기 전에 알 수 있는 것 -->
+    <section id="before" class="section" aria-labelledby="before-title">
+      <div class="wrap split before">
+        <div>
+          <p class="eyebrow">사기 전에</p>
+          <h2 id="before-title">돈을 내기 전에<br>알 수 있는 것</h2>
+          <dl class="facts">
+            <div><dt>받는 것</dt><dd>세기가 다른 세 병이 든 키트</dd></div>
+            <div><dt>걸리는 시간</dt><dd>일곱 밤, 하루 10초</dd></div>
+            <div><dt>가격</dt><dd>아직 정하기 전이에요</dd></div>
+            <div><dt>안 맞으면</dt><dd>가장 연한 1눈금도 세면 본품을 권하지 않아요</dd></div>
+          </dl>
+        </div>
+        <div class="level-box">
+          <h3>눈금 1~5는 이런 세기예요</h3>
+          <ol class="levels">
+            <li data-level="1"><b>1</b><span><strong>아주 은은</strong>베개에 얼굴을 가까이 대야 느껴져요</span></li>
+            <li data-level="2"><b>2</b><span><strong>은은</strong>누우면 살짝 스쳐요</span></li>
+            <li data-level="3"><b>3</b><span><strong>중간</strong>누우면 바로 알아차려요</span></li>
+            <li data-level="4"><b>4</b><span><strong>뚜렷</strong>돌아누워도 계속 느껴져요</span></li>
+            <li data-level="5"><b>5</b><span><strong>진함</strong>방에 들어서면 느껴져요</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 향 고르기 -->
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <p class="eyebrow">02 · 향 고르기</p>
+        <h2 id="compare-title">향은 하나만,<br>세기는 세 가지로</h2>
+        <p class="intro">향 하나를 고르면, 일곱 밤 동안 같은 향의 세기만 바꿔 가며 써 봐요.</p>
+        <ul class="cards">
+          <li class="card scent-pine" data-scent="pine"><a id="card-pine" href="#sheet-pine">
+            <img src="images/scent-pine.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">파인 라벤더</span><span class="desc">솔잎의 맑음에 라벤더를 더한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+          <li class="card scent-wood" data-scent="wood"><a id="card-wood" href="#sheet-wood">
+            <img src="images/scent-wood.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">샌달우드 우디</span><span class="desc">나무의 따뜻하고 묵직한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+          <li class="card scent-floral" data-scent="flower"><a id="card-flower" href="#sheet-flower">
+            <img src="images/scent-flower.jpg" width="800" height="600" loading="lazy" alt="">
+            <span class="text"><span class="name">카모마일 플로럴</span><span class="desc">말린 꽃의 부드럽고 달큰한 향</span><span class="more">자세히 보기</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="forest" aria-labelledby="same-title">
+      <div class="wrap">
+        <h3 id="same-title">일곱 밤 동안 똑같이 두는 것</h3>
+        <ol>
+          <li>뿌리는 건 한 번</li>
+          <li>베개를 벤 자리 옆에</li>
+          <li>누웠을 때 느낌 남기기</li>
+        </ol>
+        <p>다른 건 그대로 두어야 세기의 차이만 남아요.</p>
+      </div>
+    </aside>
+
+    <!-- 6. 일곱 밤 → 내 눈금 -->
+    <section id="seven" class="section" aria-labelledby="seven-title">
+      <div class="wrap narrow">
+        <p class="eyebrow">03 · 일곱 밤</p>
+        <h2 id="seven-title">일곱 밤,<br>내 방에서 맞춥니다</h2>
+        <p class="intro">그날 쓸 병만 알려 드려요. 숫자를 모르고 써야 느낌대로 답할 수 있어요. 숫자는 마지막에 열려요.</p>
+
+        <ol class="nights" id="nights">
+          <li><button type="button" data-night="0"><span class="n">1밤</span><i class="moon m1" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="1"><span class="n">2밤</span><i class="moon m2" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="2"><span class="n">3밤</span><i class="moon m3" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="3"><span class="n">4밤</span><i class="moon m4" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="4"><span class="n">5밤</span><i class="moon m5" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="5"><span class="n">6밤</span><i class="moon m6" aria-hidden="true"></i><b></b><small></small></button></li>
+          <li><button type="button" data-night="6"><span class="n">7밤</span><i class="moon m7" aria-hidden="true"></i><b></b><small></small></button></li>
+        </ol>
+
+        <p id="need-start" class="need">먼저 <a href="#start">시작 눈금</a>을 정해 주세요.</p>
+        <div id="tonight" class="tonight" hidden>
+          <p class="tonight-title" id="tonight-title" aria-live="polite"></p>
+          <p class="tonight-sub" id="tonight-sub"></p>
+          <div class="feel" role="group" aria-labelledby="tonight-title">
+            <button type="button" data-feel="weak">약했어요</button>
+            <button type="button" data-feel="fit">알맞았어요</button>
+            <button type="button" data-feel="strong">셌어요</button>
+          </div>
+          <p class="caption">지난 밤을 누르면 고칠 수 있어요.</p>
+        </div>
+
+        <div id="result" class="result" tabindex="-1" hidden>
+          <p class="eyebrow">내 눈금</p>
+          <h3 id="result-level"></h3>
+          <p id="result-scent" class="result-scent"></p>
+          <p id="result-why"></p>
+          <ul id="reveal" class="reveal"></ul>
+          <p class="result-next" id="result-next"></p>
+          <button type="button" class="button dark" id="reset">처음부터 다시</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 랩 -->
+    <section id="lab" class="section" aria-labelledby="lab-title">
+      <div class="wrap">
+        <p class="eyebrow">밤눈금 랩 · 준비 중</p>
+        <h2 id="lab-title">직접 맡아 보고<br>시작할 수도 있어요</h2>
+        <ol class="lab-steps">
+          <li>숫자를 가린 1·3·5 눈금을 맡아요</li>
+          <li>약함, 알맞음, 강함을 골라요</li>
+          <li>알맞았던 눈금에서 일곱 밤을 시작해요</li>
+        </ol>
+        <p class="caption">원하는 분께는 맡는 동안의 뇌파 기록도 참고로 보여 드려요. 눈금은 내가 답한 느낌으로 정해요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <img src="images/logo.png" width="135" height="36" alt="밤눈금">
+      <p>밤눈금은 수업 과제용 가칭입니다. 향 계열과 눈금 설명, 눈금을 정하는 규칙은 가안이고 판매 기능은 없습니다. 남긴 답은 이 브라우저에만 저장됩니다. 사진은 AI로 만든 이미지입니다.</p>
+      <a href="#home">처음으로</a>
+    </div>
+  </footer>
+
+  <!-- 향 카드를 누르면 아래에서 올라오는 시트 (CSS :target) -->
+  <div class="sheet" id="sheet-pine" role="dialog" aria-labelledby="pine-title">
+    <a class="scrim" href="#card-pine" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-pine.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="pine-title">파인 라벤더</h3>
+      <p>솔잎의 맑음에 라벤더를 더한 향이에요. 시원한 첫 느낌 뒤에 꽃향이 남아요.</p>
+      <a class="button dark" href="#card-pine" data-pick="pine">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-pine">닫기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-wood" role="dialog" aria-labelledby="wood-title">
+    <a class="scrim" href="#card-wood" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-wood.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="wood-title">샌달우드 우디</h3>
+      <p>나무의 따뜻하고 묵직한 향이에요. 달지 않고 낮게 깔려요.</p>
+      <a class="button dark" href="#card-wood" data-pick="wood">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-wood">닫기</a>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-flower" role="dialog" aria-labelledby="flower-title">
+    <a class="scrim" href="#card-flower" aria-label="닫기"></a>
+    <div class="panel">
+      <img class="panel-photo" src="images/scent-flower.jpg" width="800" height="600" loading="lazy" alt="">
+      <h3 id="flower-title">카모마일 플로럴</h3>
+      <p>말린 꽃의 부드럽고 달큰한 향이에요. 포근한 차 같은 느낌이에요.</p>
+      <a class="button dark" href="#card-flower" data-pick="flower">이 향으로 맞추기</a>
+      <a class="button ghost" href="#card-flower">닫기</a>
+    </div>
+  </div>
+</body>
+</html>
