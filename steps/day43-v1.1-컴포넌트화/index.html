@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밤눈금 | 고르기 전에, 향의 세기부터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">밤눈금</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#compare">향 비교하기</a>
+      <a href="#scents">향 둘러보기</a>
+      <a href="#routine">10분 순서</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section aria-labelledby="intro-title">
+      <h1 id="intro-title">고르기 전에, 향의 세기부터.</h1>
+      <p>밤눈금 필로우 미스트는 향이 얼마나 진하고 오래 남는지 비교해요.</p>
+      <a class="btn" href="#compare">향 비교하기</a>
+      <p>사기 전에 비교만 해도 돼요.</p>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">향의 눈금으로 비교해요</h2>
+      <p>못 느낌, 은은, 뚜렷, 강함의 네 단계로 적어요.</p>
+      <ul class="cards">
+        <li class="card">
+          <h3>뿌린 직후</h3>
+          <p>기록 전</p>
+        </li>
+        <li class="card">
+          <h3>누웠을 때</h3>
+          <p>기록 전</p>
+        </li>
+        <li class="card">
+          <h3>두 시간 뒤</h3>
+          <p>기록 전</p>
+        </li>
+      </ul>
+
+      <fieldset class="gauge">
+        <legend>지금 느껴지는 향의 세기</legend>
+        <label class="gauge__step">
+          <input type="radio" name="strength" value="0">
+          <span>못 느낌</span>
+        </label>
+        <label class="gauge__step">
+          <input type="radio" name="strength" value="1">
+          <span>은은</span>
+        </label>
+        <label class="gauge__step">
+          <input type="radio" name="strength" value="2" checked>
+          <span>뚜렷</span>
+        </label>
+        <label class="gauge__step">
+          <input type="radio" name="strength" value="3">
+          <span>강함</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section id="scents" aria-labelledby="scents-title">
+      <h2 id="scents-title">어떤 향부터 볼까요?</h2>
+      <ul class="cards">
+        <li class="card card--pine">
+          <h3>파인·라벤더</h3>
+          <p>향 계열(가안)</p>
+        </li>
+        <li class="card card--wood">
+          <h3>샌달우드·우디</h3>
+          <p>향 계열(가안)</p>
+        </li>
+        <li class="card card--floral">
+          <h3>카모마일·플로럴</h3>
+          <p>향 계열(가안)</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="routine" aria-labelledby="routine-title">
+      <h2 id="routine-title">받은 날 밤, 10분</h2>
+      <ul class="steps">
+        <li>조명 낮추기</li>
+        <li>한 번 뿌리기</li>
+        <li>누워 보고 더할지 정하기</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>밤눈금은 수업 과제용 가칭입니다. 향 계열과 순서는 가안이고, 판매 기능은 없습니다.</p>
+    <a href="#home">처음으로</a>
+  </footer>
+</body>
+</html>

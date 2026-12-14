@@ -1,0 +1,124 @@
+/* ===== 1. 색 이름표 (바꾸려면 여기만) ===== */
+:root {
+  /* 화면(UI) 색: 고정 */
+  --ui-bg: #fbf6ea;
+  --ui-text: #1d1915;
+  --ui-muted: #6f6455;
+  --ui-line: #e2d7c1;
+  --ui-card: #fffdf6;
+  --ui-accent: #8a4d14;
+  /* 향 색: 향마다 추가 (임시 값, 직접 정하기) */
+  --scent-pine: #5f7f6a;
+  --scent-wood: #b07d55;
+  --scent-floral: #d9a441;
+}
+
+/* ===== 2. 페이지 기본 ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+header, main, footer { max-width: 720px; margin: 0 auto; }
+a { color: var(--ui-accent); }
+section { margin: 32px 0; }
+h1 { font-size: 28px; line-height: 1.4; }
+
+/* ===== 3. 머리말: 로고 왼쪽, 메뉴 오른쪽 ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.brand { font-weight: 700; font-size: 18px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ===== 4. 버튼 컴포넌트 (.btn) ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ui-accent);
+  color: var(--ui-card);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.15); }
+.btn:focus-visible { outline: 3px solid var(--ui-text); outline-offset: 3px; }
+
+/* ===== 5. 카드 컴포넌트 (.cards 묶음 + .card 한 장) ===== */
+.cards {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  --scent: var(--ui-line);              /* 기본: 향 색 없음 */
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 1.5px solid var(--ui-line);
+  border-top: 6px solid var(--scent);   /* 위쪽 띠만 향 색 */
+  border-radius: 20px;
+  background: var(--ui-card);
+  overflow-wrap: anywhere;
+}
+.card h3 { margin: 0; font-size: 15px; line-height: 24px; }
+.card p { margin: 8px 0 0; color: var(--ui-muted); font-size: 12px; }
+
+/* 변형(variant): 향마다 띠 색만 다르게 */
+.card--pine   { --scent: var(--scent-pine); }
+.card--wood   { --scent: var(--scent-wood); }
+.card--floral { --scent: var(--scent-floral); }
+
+/* ===== 6. 눈금 게이지 (선택하면 칸이 채워짐) ===== */
+.gauge {
+  display: flex;
+  gap: 4px;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+.gauge legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+
+.gauge__step { flex: 1; cursor: pointer; }
+.gauge__step input {                   /* 동그라미는 숨기고 글자 칸만 보이게 */
+  position: absolute;
+  opacity: 0;
+}
+.gauge__step span {
+  display: block;
+  padding: 10px 0;
+  border: 1.5px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-card);
+  color: var(--ui-muted);
+  font-size: 14px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+}
+.gauge__step:hover span { border-color: var(--ui-accent); }
+.gauge__step input:checked + span {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-card);
+  font-weight: 600;
+}
+.gauge__step input:focus-visible + span { outline: 3px solid var(--ui-text); outline-offset: 2px; }
+
+/* ===== 7. 10분 순서 목록 ===== */
+.steps { margin: 0; padding-left: 20px; }
+.steps li { margin: 4px 0; }
