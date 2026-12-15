@@ -138,6 +138,14 @@
             <p class="gauge-ends" aria-hidden="true"><span>연함</span><span>진함</span></p>
           </fieldset>
 
+          <div id="level-confirm" class="confirm" role="alert" hidden>
+            <p id="level-confirm-msg"></p>
+            <div class="confirm-actions">
+              <button type="button" class="button dark" id="level-confirm-yes">바꾸기</button>
+              <button type="button" class="button ghost" id="level-confirm-no">그대로 두기</button>
+            </div>
+          </div>
+
           <div class="answer" aria-live="polite">
             <p id="start-empty" class="answer-empty">하나를 누르면 시작 눈금을 알려 드려요.</p>
             <div id="start-filled" hidden>

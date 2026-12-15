@@ -79,8 +79,13 @@ function load() {
   return freshState();
 }
 
+// 저장한 뒤 다시 읽어 같은지 확인한다. 저장이 안 되는 브라우저면 false
 function save() {
-  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* 저장 없이 계속 */ }
+  try {
+    const text = JSON.stringify(state);
+    localStorage.setItem(STORE, text);
+    return localStorage.getItem(STORE) === text;
+  } catch { return false; }
 }
 
 let state = load();
@@ -90,6 +95,34 @@ function setLevel(level) {
   const kitChanged = state.level && bottlesFor(state.level).A !== bottlesFor(level).A;
   if (kitChanged) { state.records = []; state.notes = []; editing = null; }
   state.level = level;
+}
+
+// 기록이 있는데 키트가 달라지는 눈금으로 바꾸면 기록이 지워지므로, 먼저 물어본다
+let pendingLevel = null;
+
+function chooseLevel(level, last) {
+  const kitChanged = state.level && bottlesFor(state.level).A !== bottlesFor(level).A;
+  if (kitChanged && state.records.length > 0) {
+    pendingLevel = { level, last };
+    $("level-confirm-msg").textContent = `기록 ${state.records.length}밤이 지워져요. 바꿀까요?`;
+    $("level-confirm").hidden = false;
+    render(); // 고른 칸을 원래 눈금으로 되돌려 둠
+    $("level-confirm-no").focus();
+    return;
+  }
+  applyLevel(level, last);
+}
+
+function applyLevel(level, last) {
+  if (last) state.last = last;
+  setLevel(level);
+  closeConfirm();
+  save(); render();
+}
+
+function closeConfirm() {
+  pendingLevel = null;
+  $("level-confirm").hidden = true;
 }
 
 // --- 소개 화면 ----------------------------------------------------------
@@ -273,6 +306,7 @@ function route() {
   document.body.classList.toggle("on-record", onRecord);
   $("home").hidden = onRecord;
   $("record").hidden = !onRecord;
+  closeConfirm();
 
   if (onRecord) {
     editing = null;
@@ -289,15 +323,22 @@ function route() {
 // --- 누르기 ------------------------------------------------------------
 
 document.querySelectorAll('input[name="last"]').forEach((radio) => radio.addEventListener("change", () => {
-  state.last = radio.value;
-  setLevel(FIRST_LEVEL[radio.value]);
-  save(); render();
+  chooseLevel(FIRST_LEVEL[radio.value], radio.value);
 }));
 
 document.querySelectorAll('input[name="level"]').forEach((radio) => radio.addEventListener("change", () => {
-  setLevel(Number(radio.value));
-  save(); render();
+  chooseLevel(Number(radio.value));
 }));
+
+$("level-confirm-yes").addEventListener("click", () => {
+  if (pendingLevel) applyLevel(pendingLevel.level, pendingLevel.last);
+  document.querySelector('input[name="level"]:checked')?.focus();
+});
+
+$("level-confirm-no").addEventListener("click", () => {
+  closeConfirm();
+  document.querySelector('input[name="level"]:checked')?.focus();
+});
 
 document.querySelectorAll("[data-pick]").forEach((link) => link.addEventListener("click", () => {
   state.scent = link.dataset.pick;
@@ -319,15 +360,21 @@ form.addEventListener("submit", (event) => {
   state.records[i] = feel;
   state.notes[i] = { now: data.get("now"), lie: data.get("lie"), later: data.get("later"), memo: data.get("memo").trim() };
   // 앞의 여섯 밤의 세기를 고치면 일곱째 밤은 다시 확인
+  const droppedSeventh = changed && i < 6 && state.records.length === 7;
   if (changed && i < 6) {
     state.records.length = Math.min(state.records.length, 6);
     state.notes.length = state.records.length;
   }
   editing = null;
-  save(); render();
+  const stored = save();
+  render();
 
   const complete = state.records.length === 7;
-  $("saved").textContent = complete ? "" : `${i + 1}밤을 저장했어요.`;
+  $("saved").textContent = !stored
+    ? "이 브라우저에서는 저장이 안 돼요. 창을 닫으면 기록이 사라져요."
+    : droppedSeventh
+      ? `${i + 1}밤을 고쳤어요. 일곱째 밤은 다시 확인해야 해서 비웠어요.`
+      : complete ? "" : `${i + 1}밤을 저장했어요.`;
   const next = complete ? $("result") : $("nights");
   next.scrollIntoView({ block: "start" });
   if (complete) next.focus({ preventScroll: true });

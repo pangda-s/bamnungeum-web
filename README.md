@@ -8,6 +8,7 @@
 ## 배포 주소
 - 화면: https://pangda-s.github.io/bamnungeum-web/
 - 만든 과정과 확인 기록: [docs/기록.md](docs/기록.md)
+- 48일차 핵심 흐름 확인 기록: [docs/Day48_확인기록.md](docs/Day48_확인기록.md)
 - 47일차 과제 정리: [docs/Day47_과제_밤눈금.pdf](docs/Day47_과제_밤눈금.pdf)
 
 ## 단계
@@ -33,11 +34,12 @@
 | 46 | [v1.2-히어로그라데이션](steps/day46-v1.2-히어로그라데이션/) | 첫 화면 그라데이션, 카드 전용 그림. v2.2는 화면 코드가 같아 따로 넣지 않음 | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day46-v1.2-%ED%9E%88%EC%96%B4%EB%A1%9C%EA%B7%B8%EB%9D%BC%EB%8D%B0%EC%9D%B4%EC%85%98/) |
 | 46 | [v2.3-자연사진-글줄이기](steps/day46-v2.3-자연사진-글줄이기/) | 카드 그림을 사진으로 교체, 글 줄이고 키움 | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day46-v2.3-%EC%9E%90%EC%97%B0%EC%82%AC%EC%A7%84-%EA%B8%80%EC%A4%84%EC%9D%B4%EA%B8%B0/) |
 | 47 | [v2.4-명세반영](steps/day47-v2.4-명세반영/) | 구현 명세 반영(점 버튼 44px, '향 고르러 가기') | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day47-v2.4-%EB%AA%85%EC%84%B8%EB%B0%98%EC%98%81/) |
+| 48 | [v2.5-상태안내](steps/day48-v2.5-상태안내/) | 상태가 바뀔 때 알려 주기(눈금 바꿀 때 확인, 7밤 비움 안내, 저장 불가 안내) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day48-v2.5-%EC%83%81%ED%83%9C%EC%95%88%EB%82%B4/) |
 
 버전 표와 확인 기록은 [docs/기록.md](docs/기록.md)에 있습니다.
 
 ## 실제 동작과 예시의 구분
-- 동작: 질문에 답해 시작 눈금 보기, 일곱 밤 기록 저장(이 브라우저에만 저장), 캐러셀, 펼쳐 보기.
+- 동작: 질문에 답해 시작 눈금 보기, 일곱 밤 기록 저장(이 브라우저에만 저장, 저장이 안 되면 안내), 기록이 지워지는 선택 전 확인, 캐러셀, 펼쳐 보기.
 - 없음: 회원, 결제, 주문, 배송, 서버 저장, 뇌파 측정.
 - 예시: 서비스와 제품은 수업용 가안입니다. 후기 숫자는 다른 브랜드의 공개 후기 일부를 읽고 정리한 것입니다.
 - 사진은 AI로 만든 이미지입니다.

@@ -387,3 +387,9 @@ body { font-size: var(--text-body); line-height: var(--leading); }
 .more-info summary::after { content: "+"; }
 .more-info[open] summary::after { content: "−"; }
 .more-info .stats { margin-top: 16px; }
+
+/* 시작 눈금을 바꾸면 기록이 지워질 때 묻는 상자 */
+.confirm { margin-top: 16px; padding: 16px; border: 1.5px solid var(--night); border-radius: 20px; background: #fff3e2; color: var(--text-primary); }
+.confirm p { font-weight: 700; }
+.confirm .confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
+.confirm .confirm-actions .button { flex: 1; min-height: 48px; margin: 0; padding: 8px 16px; cursor: pointer; }
