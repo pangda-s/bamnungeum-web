@@ -8,6 +8,7 @@
 ## 배포 주소
 - 화면: https://pangda-s.github.io/bamnungeum-web/
 - 만든 과정과 확인 기록: [docs/기록.md](docs/기록.md)
+- 49일차 수정·배포 기록: [docs/Day49_확인기록.md](docs/Day49_확인기록.md)
 - 48일차 핵심 흐름 확인 기록: [docs/Day48_확인기록.md](docs/Day48_확인기록.md)
 - 47일차 과제 정리: [docs/Day47_과제_밤눈금.pdf](docs/Day47_과제_밤눈금.pdf)
 
