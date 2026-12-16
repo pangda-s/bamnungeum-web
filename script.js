@@ -221,6 +221,11 @@ const make = (tag, className, text) => {
 
 function renderLog(bottleAt) {
   $("log-empty").hidden = state.records.length > 0;
+  $("log-empty-msg").textContent = state.level
+    ? "아직 남긴 밤이 없어요. 첫 밤을 남기면 여기에 모여요."
+    : "아직 남긴 밤이 없어요. 시작 눈금부터 정하면 오늘 쓸 병을 알려 드려요.";
+  $("log-empty-start").hidden = Boolean(state.level);
+  $("log-empty-first").hidden = !state.level;
   const items = state.records.map((feel, i) => {
     const note = state.notes[i] ?? {};
     const li = make("li");
@@ -271,6 +276,11 @@ function renderResult(candidate, final) {
     twice: "가장 진한 5눈금도 약했어요. 두 번 뿌려 한 번 더 확인해 보세요.",
     none: "가장 연한 1눈금도 셌어요. 이럴 때는 본품을 권하지 않아요.",
   }[final.kind];
+  // 일곱 밤 모두 알맞으면 pickCandidate가 그중 가장 연한 눈금을 고른다
+  if (final.kind === "fit" && records.every((feel) => feel === "fit")) {
+    $("result-why").textContent += " 세 병이 다 잘 맞아서 가장 연한 병으로 정했어요.";
+  }
+  $("result-photo").hidden = final.level === null;
 
   $("reveal").replaceChildren(...["A", "B", "C"].map((bottle) => {
     const feels = ORDER.map((n, i) => (n === bottle ? FEEL_NAME[records[i]] : null)).filter(Boolean);
@@ -291,14 +301,51 @@ function openNight(i) {
   form.scrollIntoView({ block: "start" });
 }
 
+// 첫 화면의 세 단계: 시작 눈금 전 → 질문, 일곱 밤 전 → 일곱 밤, 7밤 뒤 → 내 눈금
+function renderTimeline() {
+  const step = !state.level ? 0 : state.records.length < 7 ? 1 : 2;
+  document.querySelectorAll(".timeline li").forEach((li, i) => {
+    li.classList.toggle("done", i < step);
+    if (i === step) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+    li.querySelector(".sr").textContent = i < step ? " 완료" : i === step ? " 지금 단계" : "";
+  });
+}
+
+// 휴대폰 하단 버튼: 지금 할 수 있는 다음 행동
+function renderBottombar() {
+  const [text, href] = !state.level ? ["내 시작 눈금 보기", "#start"]
+    : [state.records.length < 7 ? "오늘 밤 기록하기" : "내 눈금 보기", "#record"];
+  $("bottombar-link").textContent = text;
+  $("bottombar-link").setAttribute("href", href);
+}
+
 function render() {
   renderStart();
+  renderTimeline();
+  renderBottombar();
   renderScent();
   renderStatus();
   renderRecord();
 }
 
 // --- 화면 바꾸기: 주소 끝이 #record 면 밤 기록 -------------------------------
+
+// 버튼으로 화면을 옮겨 갈 때, 도착한 곳으로 초점도 옮기기 위한 표시
+let focusAfterRoute = null;
+
+function focusArrival(onRecord) {
+  const arrived = focusAfterRoute;
+  focusAfterRoute = null;
+  if (arrived === "#start" && !onRecord) {
+    $("start").tabIndex = -1;
+    $("start").focus({ preventScroll: true });
+  } else if (arrived === "#record" && onRecord) {
+    const target = form.hidden ? $("result") : form;
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+    (form.hidden ? $("result") : form.querySelector("input")).focus({ preventScroll: true });
+  }
+}
 
 function route() {
   const onRecord = location.hash === "#record";
@@ -318,6 +365,7 @@ function route() {
     if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }
+  focusArrival(onRecord);
 }
 
 // --- 누르기 ------------------------------------------------------------
@@ -395,6 +443,24 @@ $("reset").addEventListener("click", () => {
   editing = null;
   save(); render();
   location.hash = "start";
+});
+
+$("log-empty-first").addEventListener("click", () => {
+  form.scrollIntoView({ block: "start" });
+  form.querySelector("input").focus({ preventScroll: true });
+});
+
+$("log-empty-start").addEventListener("click", () => { focusAfterRoute = "#start"; });
+$("bottombar-link").addEventListener("click", () => {
+  if ($("bottombar-link").getAttribute("href") === "#record") focusAfterRoute = "#record";
+});
+
+// 주소 끝(#)으로 화면이 바뀌므로, 주소는 두고 보이는 본문으로 초점만 옮긴다
+$("skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  const main = $("record").hidden ? $("home") : $("record");
+  main.tabIndex = -1;
+  main.focus();
 });
 
 window.addEventListener("hashchange", route);

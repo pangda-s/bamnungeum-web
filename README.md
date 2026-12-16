@@ -35,6 +35,7 @@
 | 46 | [v2.3-자연사진-글줄이기](steps/day46-v2.3-자연사진-글줄이기/) | 카드 그림을 사진으로 교체, 글 줄이고 키움 | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day46-v2.3-%EC%9E%90%EC%97%B0%EC%82%AC%EC%A7%84-%EA%B8%80%EC%A4%84%EC%9D%B4%EA%B8%B0/) |
 | 47 | [v2.4-명세반영](steps/day47-v2.4-명세반영/) | 구현 명세 반영(점 버튼 44px, '향 고르러 가기') | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day47-v2.4-%EB%AA%85%EC%84%B8%EB%B0%98%EC%98%81/) |
 | 48 | [v2.5-상태안내](steps/day48-v2.5-상태안내/) | 상태가 바뀔 때 알려 주기(눈금 바꿀 때 확인, 7밤 비움 안내, 저장 불가 안내) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day48-v2.5-%EC%83%81%ED%83%9C%EC%95%88%EB%82%B4/) |
+| 49 | [v2.6-브랜드적용](steps/day49-v2.6-브랜드적용/) | 브랜드 기준 적용(세 단계 표시, 빈 기록장 안내, 건너뛰기 링크, 결과 카드 사진) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day49-v2.6-%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%A0%81%EC%9A%A9/) |
 
 버전 표와 확인 기록은 [docs/기록.md](docs/기록.md)에 있습니다.
 

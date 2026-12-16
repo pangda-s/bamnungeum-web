@@ -12,6 +12,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" id="skip" href="#home">본문으로 건너뛰기</a>
   <header class="top">
     <a class="brand" href="#home"><img src="images/logo.png" width="135" height="36" alt="밤눈금"></a>
     <nav class="menu" aria-label="바로 가기">
@@ -39,9 +40,9 @@
       <div class="hero-body">
         <p class="lead">잠 못 드는 밤,<br>어떤 세기가 맞을지 모르겠다면.</p>
         <ol class="timeline">
-          <li>질문 하나</li>
-          <li>일곱 밤</li>
-          <li>내 눈금</li>
+          <li aria-current="step">질문 하나<span class="sr"></span></li>
+          <li>일곱 밤<span class="sr"></span></li>
+          <li>내 눈금<span class="sr"></span></li>
         </ol>
         <div class="hero-action">
           <a class="button" href="#start">내 시작 눈금 보기</a>
@@ -259,7 +260,7 @@
     </section>
 
     <!-- 휴대폰: 첫 화면을 지나면 아래에 고정되는 시작 버튼 -->
-    <div class="bottombar" id="bottombar"><a class="button" href="#start">내 시작 눈금 보기</a></div>
+    <div class="bottombar" id="bottombar"><a class="button" id="bottombar-link" href="#start">내 시작 눈금 보기</a></div>
   </main>
 
   <!-- 밤 기록 화면: 주소 끝이 #record 일 때 보임 -->
@@ -271,10 +272,10 @@
 
       <div id="need-start" class="need">
         <p>시작 눈금을 먼저 정하면, 오늘 쓸 병을 알려 드려요.</p>
-        <a class="button" href="#start">시작 눈금 정하기</a>
       </div>
 
       <div id="result" class="result" tabindex="-1" hidden>
+        <img class="result-photo" id="result-photo" src="images/bottle.jpg" width="800" height="1000" loading="lazy" alt="구겨진 리넨 위에 놓인 젖빛 미스트 병과 말린 라벤더">
         <p class="eyebrow">내 눈금</p>
         <h2 id="result-level"></h2>
         <p id="result-scent" class="result-scent"></p>
@@ -331,7 +332,11 @@
 
       <section class="log" aria-labelledby="log-title">
         <h2 id="log-title">기록장</h2>
-        <p id="log-empty" class="log-empty">아직 남긴 밤이 없어요.</p>
+        <div id="log-empty" class="log-empty">
+          <p id="log-empty-msg"></p>
+          <a class="button" id="log-empty-start" href="#start">시작 눈금 정하기</a>
+          <button type="button" class="button" id="log-empty-first" hidden>첫 밤 기록하기</button>
+        </div>
         <ol id="log"></ol>
       </section>
 
