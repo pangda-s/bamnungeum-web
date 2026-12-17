@@ -83,14 +83,14 @@ h2 { font: 700 var(--h2-size)/1.35 var(--serif); letter-spacing: -.01em; }
   linear-gradient(180deg, var(--night), var(--night-soft) 62%, var(--night)); }
 .lead { font: 700 20px/32px var(--serif); }
 .timeline { display: flex; justify-content: space-between; position: relative; }
-.timeline::before { content: ""; position: absolute; top: 7px; left: 8px; right: 8px; height: 1px; background: var(--accent-amber); opacity: .55; }
+.timeline::before { content: ""; position: absolute; top: 9.5px; left: 10px; right: 10px; height: 1px; background: var(--accent-amber); opacity: .55; }
 .timeline li { position: relative; display: grid; gap: 10px; font-size: 13px; line-height: 20px; color: var(--text-on-dark-sub); }
 .timeline li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-amber); background: var(--night); }
 .timeline li:nth-child(2) { justify-items: center; }
 /* 끝난 단계는 채움 + 체크, 지금 단계는 채움 + 빛 */
 .timeline li.done::before, .timeline li[aria-current="step"]::before { background: var(--accent-amber); }
 .timeline li[aria-current="step"]::before { box-shadow: 0 0 0 5px rgba(230, 184, 119, .18); }
-.timeline li.done::after { content: ""; position: absolute; top: 4px; left: 4.5px; box-sizing: border-box; width: 7.5px; height: 5px; border: solid var(--night); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.timeline li.done::after { content: ""; position: absolute; top: 6.5px; left: 6.25px; box-sizing: border-box; width: 7.5px; height: 5px; border: solid var(--night); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .timeline li.done:nth-child(2)::after { left: calc(50% - 3.75px); }
 .timeline .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .timeline li:last-child { justify-items: end; }
@@ -117,7 +117,7 @@ h2 { font: 700 var(--h2-size)/1.35 var(--serif); letter-spacing: -.01em; }
 .point b { background: linear-gradient(transparent 62%, rgba(230, 184, 119, .55) 0); }
 
 /* 6. 시작 눈금 */
-#start { background: var(--sand); }
+#start { background: var(--night); color: var(--text-on-dark); }
 .shot { max-width: 460px; width: 100%; justify-self: center; }
 .shot img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 240px 240px 24px 24px; box-shadow: 0 32px 64px -32px rgba(29, 25, 21, .5); }
 fieldset { margin-top: 32px; border: 0; min-width: 0; }
@@ -149,6 +149,18 @@ input:focus-visible + span { outline: 2px solid var(--accent-brown); outline-off
 .answer-kit { margin: 16px 0 20px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
 .button.dark { background: var(--night); color: var(--text-on-dark); border: 0; width: 100%; cursor: pointer; }
 .button.dark:hover { background: var(--night-soft); }
+/* 남색 질문 구역 위에서 바뀌는 색 (확인 상자는 크림색 그대로) */
+#start { --start-sub: color-mix(in srgb, var(--text-on-dark) 78%, var(--night)); --start-line: color-mix(in srgb, var(--sand) 55%, var(--night)); }
+#start .eyebrow, #start .answer-level b { color: var(--accent-amber); }
+#start legend small, #start .gauge-ends, #start .answer-empty, #start .answer-feel { color: var(--start-sub); }
+#start .pill span { border-color: var(--start-line); }
+#start .step span { background: var(--night-soft); box-shadow: inset 0 0 0 1.5px var(--start-line); }
+#start input:checked + span { background: var(--sand); border-color: var(--sand); color: var(--night); box-shadow: none; }
+#start input:focus-visible + span, #start .answer :focus-visible { outline-color: var(--sand); }
+#start .answer { background: var(--night-soft); }
+#start .answer-kit { border-top-color: color-mix(in srgb, var(--sand) 25%, var(--night-soft)); }
+#start .answer .button.dark { background: var(--sand); color: var(--night); }
+#start .answer .button.dark:hover { background: #fff3e2; }
 
 /* 7. 사기 전에 */
 .before { align-items: start; }
@@ -404,3 +416,19 @@ body { font-size: var(--text-body); line-height: var(--leading); }
 .confirm p { font-weight: 700; }
 .confirm .confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
 .confirm .confirm-actions .button { flex: 1; min-height: 48px; margin: 0; padding: 8px 16px; cursor: pointer; }
+
+/* 18. 누르는 느낌과 질문 구역으로 가는 이동: 눌림 → 남색 속으로 흐려짐 → 도착해서 나타남 */
+.button, .menu a { transition: transform .1s ease, background-color .1s ease; }
+.button:active, .button.pressing, .menu a:active, .menu a.pressing { transform: scale(.96); }
+.button:active, .button.pressing { background: color-mix(in srgb, var(--sand) 78%, var(--accent-amber)); }
+.button.dark:active, .button.dark.pressing { background: var(--night-soft); }
+#start .answer .button.dark:active { background: color-mix(in srgb, var(--sand) 78%, var(--accent-amber)); }
+.menu a:active, .menu a.pressing { background: rgba(253, 248, 238, .14); }
+/* 화면 전체를 덮는 남색 막. 옮기는 동안만 불투명해진다 */
+body::after { content: ""; position: fixed; inset: 0; z-index: 20; background: var(--night); opacity: 0; pointer-events: none; transition: opacity .13s ease; }
+html.dissolve body::after { opacity: 1; }
+html.dissolve .bottombar { visibility: hidden; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  body::after, .button, .menu a { transition: none; }
+  .button:active, .menu a:active { transform: none; }
+}

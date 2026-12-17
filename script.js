@@ -303,13 +303,23 @@ function openNight(i) {
 
 // 첫 화면의 세 단계: 시작 눈금 전 → 질문, 일곱 밤 전 → 일곱 밤, 7밤 뒤 → 내 눈금
 function renderTimeline() {
-  const step = !state.level ? 0 : state.records.length < 7 ? 1 : 2;
+  const done = !state.level ? 0 : state.records.length < 7 ? 1 : 2;
+  // 눈금만 정하고 아직 남긴 밤이 없으면 강조 없음. 일곱 밤은 첫 밤을 저장한 뒤부터
+  const current = state.level && state.records.length === 0 ? -1 : done;
   document.querySelectorAll(".timeline li").forEach((li, i) => {
-    li.classList.toggle("done", i < step);
-    if (i === step) li.setAttribute("aria-current", "step");
+    li.classList.toggle("done", i < done);
+    if (i === current) li.setAttribute("aria-current", "step");
     else li.removeAttribute("aria-current");
-    li.querySelector(".sr").textContent = i < step ? " 완료" : i === step ? " 지금 단계" : "";
+    li.querySelector(".sr").textContent = i < done ? " 완료" : i === current ? " 지금 단계" : i === done ? " 다음 단계" : "";
   });
+}
+
+// 첫 화면 큰 버튼: 일곱 밤을 다 남기면 결과로 보낸다
+function renderHeroAction() {
+  const complete = state.records.length === 7;
+  $("hero-link").textContent = complete ? "내 눈금 보기" : "내 시작 눈금 보기";
+  $("hero-link").setAttribute("href", complete ? "#record" : "#start");
+  $("hero-caption").textContent = complete ? "일곱 밤을 다 남겼어요" : "질문 하나로 시작해요";
 }
 
 // 휴대폰 하단 버튼: 지금 할 수 있는 다음 행동
@@ -323,6 +333,7 @@ function renderBottombar() {
 function render() {
   renderStart();
   renderTimeline();
+  renderHeroAction();
   renderBottombar();
   renderScent();
   renderStatus();
@@ -337,10 +348,7 @@ let focusAfterRoute = null;
 function focusArrival(onRecord) {
   const arrived = focusAfterRoute;
   focusAfterRoute = null;
-  if (arrived === "#start" && !onRecord) {
-    $("start").tabIndex = -1;
-    $("start").focus({ preventScroll: true });
-  } else if (arrived === "#record" && onRecord) {
+  if (arrived === "#record" && onRecord) {
     const target = form.hidden ? $("result") : form;
     target.scrollIntoView({ block: "start", behavior: "instant" });
     (form.hidden ? $("result") : form.querySelector("input")).focus({ preventScroll: true });
@@ -362,11 +370,63 @@ function route() {
     window.scrollTo({ top: 0, behavior: "instant" });
   } else if (wasRecord) {
     const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
+    if (target === $("start")) scrollToStart();
+    else if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }
   focusArrival(onRecord);
 }
+
+// --- 질문 구역으로 가는 이동 -----------------------------------------------
+// 긴 스크롤 대신: 눌림 0.1초 → 남색 속으로 흐려짐 → 자리를 옮긴 뒤 나타남 (모두 0.35초 안팎)
+
+const calmMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const phoneWidth = matchMedia("(max-width: 600px)");
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+let moving = false;
+
+// PC는 구역 맨 위, 휴대폰은 사진을 지나 ‘01 · 시작 눈금’ 글자부터
+function scrollToStart() {
+  const top = phoneWidth.matches
+    ? document.querySelector("#start .eyebrow").getBoundingClientRect().top - 32
+    : $("start").getBoundingClientRect().top;
+  window.scrollTo({ top: top + scrollY, behavior: "instant" });
+}
+
+function arriveAtStart() {
+  if (location.hash !== "#start") history.pushState(null, "", "#start");
+  route();
+  updateCarousel();
+  scrollToStart();
+  $("start").tabIndex = -1;
+  $("start").focus({ preventScroll: true });
+  updateBottombar();
+}
+
+async function goStart(pressed) {
+  if (moving) return;
+  if (calmMotion.matches) { arriveAtStart(); return; }
+  moving = true;
+  const root = document.documentElement;
+  pressed.classList.add("pressing");
+  await wait(100);
+  root.classList.add("dissolve");
+  await wait(150); // 막이 다 덮인 뒤에 자리를 옮긴다
+  arriveAtStart();
+  pressed.classList.remove("pressing");
+  root.classList.remove("dissolve");
+  await wait(130);
+  moving = false;
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href="#start"]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  goStart(link);
+});
+
+window.addEventListener("load", () => { if (location.hash === "#start") scrollToStart(); });
 
 // --- 누르기 ------------------------------------------------------------
 
@@ -442,7 +502,7 @@ $("reset").addEventListener("click", () => {
   state = freshState();
   editing = null;
   save(); render();
-  location.hash = "start";
+  goStart(button);
 });
 
 $("log-empty-first").addEventListener("click", () => {
@@ -450,10 +510,9 @@ $("log-empty-first").addEventListener("click", () => {
   form.querySelector("input").focus({ preventScroll: true });
 });
 
-$("log-empty-start").addEventListener("click", () => { focusAfterRoute = "#start"; });
-$("bottombar-link").addEventListener("click", () => {
-  if ($("bottombar-link").getAttribute("href") === "#record") focusAfterRoute = "#record";
-});
+["hero-link", "bottombar-link"].forEach((id) => $(id).addEventListener("click", () => {
+  if ($(id).getAttribute("href") === "#record") focusAfterRoute = "#record";
+}));
 
 // 주소 끝(#)으로 화면이 바뀌므로, 주소는 두고 보이는 본문으로 초점만 옮긴다
 $("skip").addEventListener("click", (event) => {
