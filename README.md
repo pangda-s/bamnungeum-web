@@ -9,6 +9,7 @@
 - 화면: https://pangda-s.github.io/bamnungeum-web/
 - 만든 과정과 확인 기록: [docs/기록.md](docs/기록.md)
 - 50일차 QA 기록(41건, 조건·행동·기대·실제·판정): [docs/Day50_QA기록.pdf](docs/Day50_QA기록.pdf)
+- 제출 기록 페이지(설계·실행·증거·한계): [docs/기록페이지.html](https://pangda-s.github.io/bamnungeum-web/docs/%EA%B8%B0%EB%A1%9D%ED%8E%98%EC%9D%B4%EC%A7%80.html)
 - 51일차 배포 주소 점검 기록: [docs/Day51_배포점검기록.md](docs/Day51_배포점검기록.md)
 - 49일차 수정·배포 기록: [docs/Day49_확인기록.md](docs/Day49_확인기록.md)
 - 48일차 핵심 흐름 확인 기록: [docs/Day48_확인기록.md](docs/Day48_확인기록.md)

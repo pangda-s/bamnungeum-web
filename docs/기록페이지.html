@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>밤눈금 제출 기록</title><style>.t3 td:last-child{white-space:nowrap}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.65;color:#27382E;max-width:880px;margin:0 auto;padding:24px 18px 48px;overflow-wrap:anywhere}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;border-left:4px solid #A23D29;padding-left:8px;margin:20px 0 6px}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}th,td{border:1px solid #bbb;padding:4px 7px;vertical-align:top;text-align:left}th{background:#F6F3EC}
+.s{color:#666;font-size:13px}.blank{height:70px;border:1px dashed #aaa;margin:4px 0}
+</style></head><body>
+<h1>밤눈금 — Part 4-2 제출 기록</h1>
+<div class="s">제출 기준 버전: 저장소 v2.8 (커밋 fd1936f, 점검 기록 79b1d56) · 배포본과 동일 · 점검일 2026-12-18</div>
+
+<h2>1. 제출 한눈에</h2>
+<table>
+<tr><th style="width:22%">서비스</th><td>밤눈금: 향의 세기(눈금 1~5)를 정하고, 7밤 동안 맞는 세기를 기록하며 찾는 웹</td></tr>
+<tr><th>배포 주소</th><td>https://pangda-s.github.io/bamnungeum-web/ (GitHub Pages, main / root)</td></tr>
+<tr><th>저장소</th><td>https://github.com/pangda-s/bamnungeum-web (공개) · README에 실행 방법·배포 주소·동작/없음/예시 구분 있음</td></tr>
+<tr><th>실행 방법</th><td>배포 주소를 열면 됩니다. 로컬은 저장소를 받아 index.html을 열면 되며, 제출 주소로는 쓰지 않습니다.</td></tr>
+<tr><th>저장 방식</th><td>브라우저 localStorage (키 bamnun-v2). 서버·로그인 없음.</td></tr>
+</table>
+
+<h2>2. 설계 — 명세와 현재 구현</h2>
+<p>기준 문서: 구현 명세 v1.5 (Day 46), REQ-001~007 / FUNC ID. 아래는 배포본에서 확인한 결과입니다.</p>
+<table>
+<tr><th style="width:20%">항목</th><th>명세</th><th>배포본</th></tr>
+<tr><td>FUNC-001-04 눈금을 바꿀 때 기록</td><td>이전 기록 보관</td><td>바꾸기 확인 상자(‘바꾸기 / 그대로 두기’)는 뜸. 바꾸면 기록이 지워짐 → 명세와 다름(미구현)</td></tr>
+<tr><td>FUNC-003-06, 004-03, 005-01·02, 006-01, 007-01~03</td><td>추가 예정</td><td>배포본에서 해당 동작을 화면으로 확인하지 못함 → 미구현으로 기록. 007-01(PC 메뉴)은 메뉴가 있으나 명세는 ‘추가 예정’ 상태</td></tr>
+<tr><td>캐러셀 · 랩 소개 구역</td><td>명세에 없음</td><td>화면에 있음 → 명세 갱신 필요</td></tr>
+<tr><td>키트 신청</td><td>‘아직 없음’</td><td>배포본에 없음(50일차 스케치에만 있음)</td></tr>
+<tr><td>제외 기능(로그인·결제·뇌파 등)</td><td>제외</td><td>배포본에 로그인·결제 없음. 뇌파 문구는 v2.8에서 삭제함</td></tr>
+</table>
+
+<h2>3. 실행 — 배포 주소에서 직접 실행한 점검</h2>
+<p class="s">v2.8 배포 반영 뒤 같은 주소에서 브라우저로 실행한 결과만 적었습니다. 좁은 폭은 같은 주소를 320·390·600px 프레임으로 열어 측정했습니다. 수정 전(7e0275c) 결과는 저장소 docs/Day51_배포점검기록.md에 함께 있습니다.</p>
+<table class="t3">
+<tr><th style="width:36%">행동</th><th>기대</th><th>실제</th><th style="width:9%">판정</th></tr>
+<tr><td>첫 화면 가로 넘침 (320·390·600px)</td><td>없음</td><td>없음</td><td>통과</td></tr>
+<tr><td>공백 없는 긴 메모 60자, 기록 화면 (320·390·600px)</td><td>줄바꿈, 넘침 없음</td><td>페이지 폭 = 화면 폭 (수정 전 390px에서 923px)</td><td>통과</td></tr>
+<tr><td>랩 구역 문구</td><td>뇌파·‘준비 중’ 없음</td><td>두 글자 모두 없음, ‘곧 문을 열어요’ 있음</td><td>통과</td></tr>
+<tr><td>메뉴 ‘밤 기록’으로 화면 이동</td><td>도착한 화면 제목에 초점</td><td>초점이 기록 화면 제목(h1)에 있음 (수정 전 body)</td><td>통과</td></tr>
+<tr><td>시작 질문 ‘약했어요’ / ‘셌어요’ / ‘써 본 적 없어요’</td><td>4 / 2 / 3</td><td>4 / 2 / 3</td><td>통과</td></tr>
+<tr><td>1밤 ‘알맞았어요’ 저장 후 다시 열기</td><td>저장 안내, 기록 유지</td><td>‘1밤을 저장했어요.’, 1밤 유지</td><td>통과</td></tr>
+<tr><td>기록이 있을 때 다른 눈금 선택</td><td>바꾸기 전 확인</td><td>‘바꾸기 / 그대로 두기’ 상자. ‘그대로 두기’ 뒤 눈금·기록 그대로</td><td>통과</td></tr>
+<tr><td>첫 번째 Tab</td><td>본문으로 건너뛰기</td><td>첫 링크가 ‘본문으로 건너뛰기’</td><td>통과</td></tr>
+</table>
+<p>미확인: 실제 휴대폰·Safari·스크린 리더, 사진 위 글자 대비, 느린 연결, 후기 수치 근거, 이미지 2장 로딩(지연 로딩 가능성).</p>
+
+<h2>4. 증거 — 50일차 QA 기록과 수정</h2>
+<p>7e0275c 기준 41건: 통과 34 · 실패 4 · 미확인 3. 실패 4건은 긴 메모 가로 넘침(T28), 메뉴 이동 후 초점(T24), 뇌파 문구(T26), ‘준비 중’ 말투(T11)였고, v2.8에서 수정해 배포 주소에서 위 표대로 다시 확인했습니다. 미확인 3건(후기 수치 근거, 사진 위 글자 대비, 느린 연결)은 그대로 미확인입니다.</p>
+<p class="s">상세: 저장소 docs/Day50_QA기록.pdf (조건·행동·기대·실제·판정·수정 요청·재확인 9칸), docs/Day51_배포점검기록.md</p>
+
+<h2>5. 한계 — 실제 / 예시 / 미구현</h2>
+<table>
+<tr><th style="width:18%">구분</th><th>내용</th></tr>
+<tr><td>실제 동작</td><td>시작 눈금 정하기, 7밤 기록 저장·불러오기(브라우저 내), 눈금 바꾸기 확인, 캐러셀</td></tr>
+<tr><td>예시 데이터</td><td>눈금별 세기 설명, 후기, 향 설명 문구</td></tr>
+<tr><td>미구현</td><td>기록 보관(눈금 변경 시), 키트 신청, 결제, 로그인, 랩 예약, 뇌파. 랩 구역은 소개만 있음</td></tr>
+<tr><td>확인 못 한 환경</td><td>실제 모바일 기기, Safari, 스크린리더, 느린 연결</td></tr>
+</table>
+
+</body></html>
