@@ -8,6 +8,8 @@
 ## 배포 주소
 - 화면: https://pangda-s.github.io/bamnungeum-web/
 - 만든 과정과 확인 기록: [docs/기록.md](docs/기록.md)
+- 50일차 QA 기록(41건, 조건·행동·기대·실제·판정): [docs/Day50_QA기록.pdf](docs/Day50_QA기록.pdf)
+- 51일차 배포 주소 점검 기록: [docs/Day51_배포점검기록.md](docs/Day51_배포점검기록.md)
 - 49일차 수정·배포 기록: [docs/Day49_확인기록.md](docs/Day49_확인기록.md)
 - 48일차 핵심 흐름 확인 기록: [docs/Day48_확인기록.md](docs/Day48_확인기록.md)
 - 47일차 과제 정리: [docs/Day47_과제_밤눈금.pdf](docs/Day47_과제_밤눈금.pdf)
@@ -38,12 +40,14 @@
 | 48 | [v2.5-상태안내](steps/day48-v2.5-상태안내/) | 상태가 바뀔 때 알려 주기(눈금 바꿀 때 확인, 7밤 비움 안내, 저장 불가 안내) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day48-v2.5-%EC%83%81%ED%83%9C%EC%95%88%EB%82%B4/) |
 | 49 | [v2.6-브랜드적용](steps/day49-v2.6-브랜드적용/) | 브랜드 기준 적용(세 단계 표시, 빈 기록장 안내, 건너뛰기 링크, 결과 카드 사진) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day49-v2.6-%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%A0%81%EC%9A%A9/) |
 | 49 | [v2.7-남색질문-디졸브](steps/day49-v2.7-남색질문-디졸브/) | 세 단계 표시 후속 수정, 남색 질문 구역, 디졸브 이동, 완료 후 첫 화면 버튼 | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day49-v2.7-%EB%82%A8%EC%83%89%EC%A7%88%EB%AC%B8-%EB%94%94%EC%A1%B8%EB%B8%8C/) |
+| 50 | [v2.8-QA수정](steps/day50-v2.8-QA수정/) | QA 실패 4건 수정(긴 메모 줄바꿈, 메뉴 이동 뒤 초점, 랩 소개 문구) | [열기](https://pangda-s.github.io/bamnungeum-web/steps/day50-v2.8-QA%EC%88%98%EC%A0%95/) |
 
 버전 표와 확인 기록은 [docs/기록.md](docs/기록.md)에 있습니다.
 
 ## 실제 동작과 예시의 구분
 - 동작: 질문에 답해 시작 눈금 보기, 일곱 밤 기록 저장(이 브라우저에만 저장, 저장이 안 되면 안내), 기록이 지워지는 선택 전 확인, 캐러셀, 펼쳐 보기.
-- 없음: 회원, 결제, 주문, 배송, 서버 저장, 뇌파 측정.
+- 없음: 회원, 결제, 주문, 배송, 서버 저장, 뇌파 측정, 눈금을 바꿀 때 이전 기록 보관(바꾸면 지워짐), 키트 신청.
+- 소개만 있음: 랩 구역('곧 문을 열어요').
 - 예시: 서비스와 제품은 수업용 가안입니다. 후기 숫자는 다른 브랜드의 공개 후기 일부를 읽고 정리한 것입니다.
 - 사진은 AI로 만든 이미지입니다.
 - 글꼴은 Google Fonts를 불러옵니다.

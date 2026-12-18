@@ -345,13 +345,19 @@ function render() {
 // 버튼으로 화면을 옮겨 갈 때, 도착한 곳으로 초점도 옮기기 위한 표시
 let focusAfterRoute = null;
 
-function focusArrival(onRecord) {
+function focusArrival(onRecord, changed) {
   const arrived = focusAfterRoute;
   focusAfterRoute = null;
   if (arrived === "#record" && onRecord) {
     const target = form.hidden ? $("result") : form;
     target.scrollIntoView({ block: "start", behavior: "instant" });
     (form.hidden ? $("result") : form.querySelector("input")).focus({ preventScroll: true });
+  }
+  else if (changed) {
+    // 메뉴 링크로 화면이 바뀌면 도착한 화면의 제목으로 초점을 옮긴다
+    const heading = $(onRecord ? "record-title" : "hero-title");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
   }
 }
 
@@ -374,7 +380,7 @@ function route() {
     else if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }
-  focusArrival(onRecord);
+  focusArrival(onRecord, onRecord !== wasRecord);
 }
 
 // --- 질문 구역으로 가는 이동 -----------------------------------------------

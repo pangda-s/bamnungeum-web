@@ -274,7 +274,7 @@ main:focus, #start:focus { outline: none; }
 .log-moments { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--text-on-dark-sub); }
 .log-moments span { display: inline-flex; align-items: center; gap: 6px; }
 .meter { width: 36px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent-amber) var(--fill), rgba(241, 226, 207, .2) 0); }
-.log-memo { grid-column: 1 / -1; font-size: 14px; }
+.log-memo { grid-column: 1 / -1; font-size: 14px; overflow-wrap: anywhere; }
 #log button, .reset { min-height: 44px; min-width: 64px; padding: 0 16px; border: 1.5px solid rgba(241, 226, 207, .4); border-radius: 999px; background: transparent; color: var(--text-on-dark); font: 700 13px/20px var(--sans); cursor: pointer; }
 .reset { margin-top: 40px; }
 .result { margin-top: 32px; padding: 40px 24px; border-radius: 28px; background: var(--surface-page); color: var(--text-primary); scroll-margin: 24px; }
@@ -432,3 +432,4 @@ html.dissolve .bottombar { visibility: hidden; transition: none; }
   body::after, .button, .menu a { transition: none; }
   .button:active, .menu a:active { transform: none; }
 }
+#lab .intro { margin-inline: auto; text-align: center; }
